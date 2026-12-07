@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b5cff">
+<meta name="description" content="兴业银行个人贷款演示原型：客户关怀、住房贷款日历、装修贷款推荐、临期与余额不足提醒、贷款查询、计算器、贴息测算与成长排名。">
+<title>兴业银行个人贷款</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<svg xmlns="http://www.w3.org/2000/svg" class="svg-sprite" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.7 12 3l9 7.7"/><path d="M5.5 9.6V21h13V9.6"/><path d="M9.5 21v-6.2h5V21"/></symbol>
+  <symbol id="i-loan" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14.5 3v4.5H19"/><path d="M9 12h7M9 16h7"/></symbol>
+  <symbol id="i-calc" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M7.5 7h9M8 11h2M14 11h2M8 15h2M14 15h2M8 18.5h3"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8.5a6 6 0 0 0-12 0c0 6.5-3 7-3 8.5h18c0-1.5-3-2-3-8.5"/><path d="M10 21h4"/></symbol>
+  <symbol id="i-growth" viewBox="0 0 24 24"><path d="M4 20V11M10 20V5M16 20v-6M21 20H3"/><path d="m4 8 6-5 6 4 5-4"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 21c0-4 3.4-6.2 7.5-6.2s7.5 2.2 7.5 6.2"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18"/><path d="M8 14h3M8 17h8"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 5 3.2 8.2 7.5 9.5 4.3-1.3 7.5-4.5 7.5-9.5V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-flash" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.4 6.5"/><path d="M20 4.5V11h-6"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12.5h18"/><path d="M12 8S9.2 3 6.6 4.4 8.2 8 12 8zM12 8s2.8-5 5.4-3.6S15.8 8 12 8z"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 3h4l1.8 4.8-2.4 1.6a12 12 0 0 0 5.9 5.9l1.6-2.4L21 14v4c0 1.7-1.3 3-3 3A16 16 0 0 1 3 6c0-1.7 1.3-3 3-3z"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-2.1 2.1-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2h-3v-.2a1.7 1.7 0 0 0-1.1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1L5.5 17l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.6-1H4v-3h.3a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9L5.5 7l2.1-2.1.1.1a1.7 1.7 0 0 0 1.9.3H9.6a1.7 1.7 0 0 0 1 1.6v.2h3v-.2a1.7 1.7 0 0 0 1-1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1L19.7 7l-.1.1a1.7 1.7 0 0 0-.3 1.9v.1a1.7 1.7 0 0 0 1.6 1h.2v3h-.2a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.5l3.5 2"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18M16 15h2"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4 2.8 20h18.4z"/><path d="M12 10v4.5M12 17.5v.2"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="m21 3-9 18-2.5-7.5L2 11z"/><path d="M21 3 9.5 13.5"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.8 5.8 6.2.9-4.5 4.4 1 6.2-5.5-3-5.5 3 1-6.2L3 9.7l6.2-.9z"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16"/><rect x="7" y="12" width="3" height="5"/><rect x="12" y="8" width="3" height="9"/><rect x="17" y="5" width="3" height="12"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 18v2h16v-2"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.2"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6 15h4"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2.5 14 9l6.5 2-6.5 2-2 6.5L10 13l-6.5-2L10 9z"/><path d="M19 3v3M17.5 4.5h3"/></symbol>
+</svg>
+
+<div class="app-shell">
+  <header class="topbar" id="topbar">
+    <button class="icon-btn back-btn" id="backBtn" type="button" aria-label="返回"><svg class="icon"><use href="#i-back"></use></svg></button>
+    <div class="brand" id="brandBox">
+      <span class="logo-mark">兴</span>
+      <span class="brand-text"><b>兴业银行个人贷款</b><small>零售信贷客户关怀平台</small></span>
+    </div>
+    <div class="page-title" id="pageTitle"></div>
+    <button class="icon-btn msg-btn" id="msgBtn" type="button" aria-label="消息中心"><svg class="icon"><use href="#i-bell"></use></svg><i class="dot" id="msgDot"></i></button>
+  </header>
+
+  <main class="main" id="main">
+
+    <!-- 首页 -->
+    <section class="page active" data-page="home">
+      <div class="hero card">
+        <div class="hero-top">
+          <span class="hero-eyebrow">个人贷款客户关怀</span>
+          <span class="level-chip" id="homeLevelChip">金卡会员</span>
+        </div>
+        <h1 class="hero-title">您好，<span id="homeName">张先生</span></h1>
+        <p class="hero-status" id="homeStatus">您已成为我行个人贷款客户 <b>1186</b> 天</p>
+        <div class="hero-metrics">
+          <div><strong id="homeDays">1186</strong><span id="homeDaysLabel">陪伴天数</span></div>
+          <div><strong id="homePoints">320</strong><span>成长值</span></div>
+          <div><strong id="homeRank">86%</strong><span>击败全行客户</span></div>
+        </div>
+        <div class="hero-switches">
+          <button class="customer-switch" data-nav="customers"><svg class="icon"><use href="#i-user"></use></svg><span id="homeCustomerName">张先生</span><svg class="icon chevron"><use href="#i-chevron"></use></svg></button>
+        </div>
+        <div class="hero-orb"></div>
+      </div>
+
+      <div class="card retail-card" id="retailCard"></div>
+
+      <div class="section-title">我的个人贷款 <span class="section-sub">存续与结清情况一览</span></div>
+      <button class="loan-snapshot card" data-nav="loans">
+        <span class="snap-row"><span><b>个人贷款余额</b><small id="snapCount">存续 2 笔 · 已结清 1 笔</small><span class="cust-tag" id="homeCustomerTag">存续正常</span></span><strong id="snapBalance">¥890,212.34</strong></span>
+        <span class="snap-foot"><span>本期应还 <b id="snapMonthly">¥5,773.94</b></span><span id="snapDue">还款日 2026-12-13</span><svg class="icon chevron"><use href="#i-chevron"></use></svg></span>
+      </button>
+
+      <div id="homeReminderSlot"></div>
+
+      <div class="section-title">专属关怀 <span class="section-sub">按客户身份匹配的产品关怀</span></div>
+      <div id="careSuggestion"></div>
+
+      <div class="section-title">个人贷款服务</div>
+      <div class="quick-grid">
+        <button class="quick-item" data-nav="loans"><span class="quick-ico blue"><svg class="icon"><use href="#i-loan"></use></svg></span><span>贷款查询</span></button>
+        <button class="quick-item" data-nav="repay"><span class="quick-ico cyan"><svg class="icon"><use href="#i-calendar"></use></svg></span><span>还款计划</span></button>
+        <button class="quick-item" data-nav="calc"><span class="quick-ico violet"><svg class="icon"><use href="#i-calc"></use></svg></span><span>贷款计算器</span></button>
+        <button class="quick-item" data-nav="subsidy"><span class="quick-ico teal"><svg class="icon"><use href="#i-wallet"></use></svg></span><span>贴息测算</span></button>
+        <button class="quick-item" data-nav="houseCalendar"><span class="quick-ico indigo"><svg class="icon"><use href="#i-calendar"></use></svg></span><span>住房日历</span></button>
+        <button class="quick-item" data-nav="credit"><span class="quick-ico green"><svg class="icon"><use href="#i-shield"></use></svg></span><span>征信报告</span></button>
+        <button class="quick-item" data-nav="flash"><span class="quick-ico orange"><svg class="icon"><use href="#i-flash"></use></svg></span><span>兴闪贷申请</span></button>
+        <button class="quick-item" data-nav="creditLine"><span class="quick-ico indigo"><svg class="icon"><use href="#i-card"></use></svg></span><span>授信额度</span></button>
+        <button class="quick-item" data-nav="bizFlash"><span class="quick-ico amber"><svg class="icon"><use href="#i-flash"></use></svg></span><span>经营兴闪贷</span></button>
+        <button class="quick-item" data-nav="referral"><span class="quick-ico rose"><svg class="icon"><use href="#i-gift"></use></svg></span><span>客户推荐</span></button>
+        <button class="quick-item" data-nav="customers"><span class="quick-ico slate"><svg class="icon"><use href="#i-user"></use></svg></span><span>示例客户</span></button>
+      </div>
+
+      <button class="renew-banner" data-nav="loans">
+        <span class="renew-ico"><svg class="icon"><use href="#i-info"></use></svg></span>
+        <span class="renew-text"><b>个人住房贷款 · 单笔支用</b><small>住房贷款为单笔支用，无循环授信额度；消费类与经营类贷款可查看授信额度</small></span>
+        <svg class="icon chevron"><use href="#i-chevron"></use></svg>
+      </button>
+
+      <div class="manager-card card">
+        <div class="manager-avatar">饶</div>
+        <div class="manager-info"><b>饶经理 · 专属客户经理</b><small>兴业银行上海分行营业部</small><span><i></i>在线 · 通常 5 分钟内回复</span></div>
+        <div class="manager-actions">
+          <a class="btn btn-primary btn-sm" href="tel:18816558180"><svg class="icon"><use href="#i-phone"></use></svg>电话咨询</a>
+          <a class="btn btn-outline btn-sm" href="https://work.weixin.qq.com/ca/cawcde9fcc7703e8e4" target="_blank" rel="noopener"><svg class="icon"><use href="#i-chart"></use></svg>企微咨询</a>
+        </div>
+      </div>
+
+      <button class="growth-mini card" data-nav="growth">
+        <span class="growth-mini-ico"><svg class="icon"><use href="#i-growth"></use></svg></span>
+        <span class="growth-mini-body"><b id="homeGrowthTitle">金卡会员 · 成长值 320</b><small id="homeGrowthTip">再获 280 成长值即可升级白金会员</small><i class="progress"><em id="homeGrowthBar" style="width:53%"></em></i></span>
+        <svg class="icon chevron"><use href="#i-chevron"></use></svg>
+      </button>
+
+      <p class="disclaimer">演示原型 · 页面数据均为模拟，不代表兴业银行官方产品与承诺，不构成任何信贷要约。</p>
+    </section>
+
+    <!-- 我的贷款 -->
+    <section class="page" data-page="loans">
+      <div class="page-intro"><h2>我的个人贷款</h2><p>查询名下个人贷款余额、期限与还款状态</p></div>
+      <div class="segmented" id="loanFilter"><button class="active" data-filter="all">全部</button><button data-filter="active">存续中</button><button data-filter="settled">已结清</button></div>
+      <div class="stack" id="loanList"></div>
+      <div class="tip-card"><svg class="icon"><use href="#i-info"></use></svg><span>贷款信息为演示数据，实际信息请以我行手机银行、网点或客户经理查询结果为准。</span></div>
+    </section>
+
+    <!-- 贷款详情 -->
+    <section class="page" data-page="loanDetail"><div id="loanDetailBody"></div></section>
+
+    <!-- 还款计划 -->
+    <section class="page" data-page="repay">
+      <div class="page-intro"><h2>还款计划查询</h2><p>逐期查看个人贷款本金、利息与剩余本金</p></div>
+      <div class="segmented" id="repayLoanPicker"><button class="active" data-loan="mortgage">个人住房贷款</button><button data-loan="consumer">个人消费贷款</button></div>
+      <div class="summary-card" id="repaySummary"></div>
+      <div class="table-wrap"><table class="plan-table"><thead><tr><th>期数</th><th>还款日</th><th>月供</th><th>本金</th><th>利息</th><th>剩余本金</th></tr></thead><tbody id="repayRows"></tbody></table></div>
+      <button class="btn btn-ghost block" id="repayMore">加载更多期数</button>
+      <p class="disclaimer">还款计划为等额本息试算结果，实际以借款合同与银行系统记载为准。</p>
+    </section>
+
+    <!-- 计算器 -->
+    <section class="page" data-page="calc">
+      <div class="page-intro"><h2>个人贷款计算器</h2><p>试算月供与利息，支持提前还款测算</p></div>
+      <div class="segmented" id="calcMethod"><button class="active" data-method="equal">等额本息</button><button data-method="principal">等额本金</button></div>
+      <div class="card form-card">
+        <label class="field"><span>贷款金额（万元）</span><input type="number" id="calcAmount" value="100" min="1" max="1000" step="1"></label>
+        <input type="range" id="calcAmountRange" min="1" max="500" value="100">
+        <label class="field"><span>年利率（%）</span><input type="number" id="calcRate" value="3.45" min="0.1" max="24" step="0.01"></label>
+        <div class="field"><span>贷款期限</span><div class="chips" id="calcYears"><button data-years="5">5 年</button><button data-years="10">10 年</button><button data-years="15">15 年</button><button data-years="20" class="active">20 年</button><button data-years="30">30 年</button></div></div>
+      </div>
+      <div class="result-card">
+        <div class="result-main"><small id="calcMonthlyLabel">每月月供（等额本息）</small><strong id="calcMonthly">¥0.00</strong><span id="calcSub">共 240 期</span></div>
+        <div class="result-grid"><div><small>还款总额</small><b id="calcTotal">¥0.00</b></div><div><small>支付利息</small><b id="calcInterest">¥0.00</b></div></div>
+        <div class="bar"><i id="calcBar" style="width:72%"></i></div>
+        <p class="bar-legend"><span>本金 <b id="calcPrincipalPart">¥0.00</b></span><span>利息 <b id="calcInterestPart">¥0.00</b></span></p>
+      </div>
+      <details class="prepay card">
+        <summary>提前还款试算 <svg class="icon"><use href="#i-chevron"></use></svg></summary>
+        <div class="prepay-body">
+          <label class="field"><span>计划提前还款（万元）</span><input type="number" id="prepayAmount" value="20" min="1" max="500" step="1"></label>
+          <div class="chips" id="prepayMode"><button class="active" data-mode="shorten">缩短期限</button><button data-mode="reduce">减少月供</button></div>
+          <div class="prepay-result" id="prepayResult"></div>
+        </div>
+      </details>
+      <button class="btn btn-primary block" id="calcPlanBtn">查看完整还款计划</button>
+      <p class="disclaimer">测算结果仅供参考，实际利率、费用与还款安排以最终审批及合同为准。</p>
+    </section>
+
+    <!-- 贴息测算 -->
+    <section class="page" data-page="subsidy">
+      <div class="page-intro"><h2>个人贷款贴息测算</h2><p>按揭贴息 · 消费贴息，测算实际可省利息</p></div>
+      <div class="segmented" id="subsidyType"><button class="active" data-type="mortgage">按揭贴息</button><button data-type="consumer">消费贴息</button></div>
+      <div class="card form-card">
+        <div class="field"><span>贴息政策（演示）</span><div class="chips" id="subsidyPresets"></div></div>
+        <label class="field"><span>贷款金额（万元）</span><input type="number" id="subAmount" value="100" min="1" max="1000" step="1"></label>
+        <label class="field"><span>贷款年利率（%）</span><input type="number" id="subRate" value="3.45" min="0.1" max="24" step="0.01"></label>
+        <div class="field"><span>贷款期限</span><div class="chips" id="subYears"><button data-years="5">5 年</button><button data-years="10">10 年</button><button data-years="20" class="active">20 年</button><button data-years="30">30 年</button></div></div>
+        <label class="field"><span>贴息比例 <b id="subRatioVal">30%</b></span><input type="range" id="subRatio" min="5" max="80" step="5" value="30"></label>
+        <div class="field"><span>贴息期限</span><div class="chips" id="subTerm"><button data-term="1">1 年</button><button data-term="2">2 年</button><button data-term="3" class="active">3 年</button><button data-term="5">5 年</button></div></div>
+      </div>
+      <div class="result-card subsidy-result">
+        <div class="result-main"><small>预计可获贴息金额</small><strong id="subTotal">¥0.00</strong><span id="subPolicy">首套住房贴息 · 最高 ¥30,000</span></div>
+        <div class="result-grid"><div><small>折算每月省息</small><b id="subMonthly">¥0.00</b></div><div><small>贴息后总利息</small><b id="subRealInterest">¥0.00</b></div></div>
+        <div class="bar"><i id="subBar" style="width:30%"></i></div>
+        <p class="bar-legend"><span>贴息前利息 <b id="subOldInterest">¥0.00</b></span><span>累计节省 <b id="subSaved">¥0.00</b></span></p>
+      </div>
+      <div class="card subsidy-note"><svg class="icon"><use href="#i-info"></use></svg><p>贴息测算基于等额本息方式，按贴息期内已付利息与政策比例计算，并受政策上限约束。是否享受贴息、贴息比例与上限以当地政策和银行审核结果为准。</p></div>
+    </section>
+
+    <!-- 住房贷款日历 -->
+    <section class="page" data-page="houseCalendar">
+      <div class="page-intro"><h2>住房贷款日历</h2><p>按揭客户关键节点与装修资金关怀</p></div>
+      <div class="segmented" id="houseType"><button class="active" data-type="new">一手房</button><button data-type="second">二手房</button></div>
+      <div class="card milestone-card" id="houseMilestones"></div>
+      <div class="section-title">装修贷款推荐窗口</div>
+      <div class="card" id="houseWindow"></div>
+      <div class="section-title">12 个月节点日历</div>
+      <div class="calendar-strip" id="houseMonths"></div>
+      <button class="btn btn-primary block" data-nav="decorLoan">测算个人住房装修贷款</button>
+      <p class="disclaimer">交房日与放款节点为演示推算，实际时间以购房合同和银行放款记录为准。</p>
+    </section>
+
+    <!-- 装修贷款 -->
+    <section class="page" data-page="decorLoan">
+      <div class="renew-hero card">
+        <span class="hero-eyebrow">按揭客户专属 · 装修资金</span>
+        <h2>个人住房装修贷款</h2>
+        <p>一手房临近交房、二手房放款后前 5 个月均可申请</p>
+        <div class="renew-amount"><small>预估可贷额度</small><b>¥300,000</b></div>
+        <div class="renew-tags"><span>专款专用</span><span>最长 5 年</span><span>年利率 5.2% 起</span></div>
+      </div>
+      <div class="card form-card">
+        <h3>额度与月供测算</h3>
+        <label class="field"><span>装修预算（万元）<b id="decorBudgetVal">20 万</b></span><input type="range" id="decorBudget" min="5" max="80" step="1" value="20"></label>
+        <div class="field"><span>贷款期限</span><div class="chips" id="decorTerms"><button data-term="1">1 年</button><button data-term="3" class="active">3 年</button><button data-term="5">5 年</button></div></div>
+        <div class="prepay-result" id="decorResult"></div>
+      </div>
+      <div class="card form-card">
+        <h3>提交办理意向</h3>
+        <label class="field"><span>预计装修时间</span><select id="decorTime"><option>交房前 1 个月</option><option>交房后 1 个月</option><option>放款后 3 个月内</option><option>待定</option></select></label>
+        <button class="btn btn-primary block" id="decorSubmit">提交装修贷款意向</button>
+      </div>
+      <div id="decorStatus"></div>
+      <p class="disclaimer">演示测算，实际额度、利率与用途要求以我行审批结果为准。</p>
+    </section>
+
+    <!-- 成长中心 -->
+    <section class="page" data-page="growth">
+      <div class="growth-hero card">
+        <div class="ring" id="levelRing"><svg viewBox="0 0 120 120"><circle class="ring-bg" cx="60" cy="60" r="50"/><circle class="ring-fg" id="ringFg" cx="60" cy="60" r="50"/></svg><span id="ringText">53%</span></div>
+        <div class="growth-hero-text"><small>当前等级</small><h2 id="growthLevel">金卡会员</h2><p id="growthPoints">成长值 320 / 600</p><span id="growthNext">再获 280 成长值升级白金会员</span></div>
+      </div>
+      <div class="card rank-card" id="rankCard">
+        <div class="rank-top"><span>全行排名 · 个人贷款客户</span><b id="rankTopPct">前 14%</b></div>
+        <div class="rank-percent"><strong id="rankPercent">86%</strong><span id="rankDesc">您的积分击败了全行 86% 的客户</span></div>
+        <div class="progress"><em id="rankBar" style="width:86%"></em></div>
+        <div class="rank-foot"><span id="rankPosition">当前排名 12,845 / 92,310</span><span>较上月 ↑ 3 位</span></div>
+      </div>
+      <div id="pauseBanner"></div>
+      <div id="settledNote"></div>
+      <div class="section-title">成长任务 <span class="section-sub">完成任务，解锁权益</span></div>
+      <div class="stack" id="taskList"></div>
+      <div class="section-title">会员权益</div>
+      <div class="benefit-grid" id="benefitGrid"></div>
+      <div class="card coming-soon"><svg class="icon"><use href="#i-spark"></use></svg><div><b>零贷积分 × 兴业银行「兴成长」兑换权益</b><small>相关活动正在计划中，敬请期待。届时成长值可兑换更多专属权益。</small></div></div>
+      <div class="section-title">我的徽章</div>
+      <div class="badge-grid" id="badgeGrid"></div>
+      <div class="section-title">成长记录</div>
+      <div class="card timeline" id="growthLog"></div>
+    </section>
+
+    <!-- 客户推荐 -->
+    <section class="page" data-page="referral">
+      <div class="refer-hero card"><span class="refer-ico"><svg class="icon"><use href="#i-gift"></use></svg></span><h2>推荐好友，共享成长礼遇</h2><p>好友成功申请个人贷款，您与好友均可获得成长值与专属权益</p></div>
+      <div class="card code-card">
+        <small>我的专属推荐码</small>
+        <div class="code-box"><b id="refCode">XIN-8823</b><button class="btn btn-primary btn-sm" id="copyCode"><svg class="icon"><use href="#i-copy"></use></svg>复制</button></div>
+        <button class="btn btn-outline block btn-sm" id="copyLink"><svg class="icon"><use href="#i-send"></use></svg>复制推荐链接</button>
+      </div>
+      <div class="card step-flow" id="refSteps"></div>
+      <div class="card" id="refProgress"></div>
+      <div class="section-title">推荐话术</div>
+      <div class="card script-card" id="refScript">您好，我是兴业银行个人贷款客户关怀专员。目前我行针对存量优质客户提供消费类与经营类贷款授信额度、兴闪贷线上测算服务。您可点击我的专属链接了解，也可直接联系我，我为您一对一测算额度。</div>
+      <button class="btn btn-ghost block btn-sm" id="copyScript"><svg class="icon"><use href="#i-copy"></use></svg>复制话术</button>
+      <div class="section-title">邀请记录</div>
+      <div class="card timeline" id="refLog"></div>
+      <button class="btn btn-primary block" id="simulateInvite"><svg class="icon"><use href="#i-spark"></use></svg>模拟好友申请成功（演示）</button>
+      <p class="disclaimer">推荐活动规则为演示设定，实际活动以我行官方公告为准。</p>
+    </section>
+
+    <!-- 授信额度 -->
+    <section class="page" data-page="creditLine">
+      <div class="page-intro"><h2>授信额度</h2><p>个人住房贷款为单笔支用，不设循环授信；消费类与经营类贷款可查看授信额度</p></div>
+      <div class="segmented" id="lineType"><button class="active" data-type="consumer">消费类贷款</button><button data-type="business">经营类贷款</button></div>
+      <div class="card credit-line-hero" id="creditLineHero"></div>
+      <div class="card form-card">
+        <h3>额度使用测算</h3>
+        <label class="field"><span>拟支用金额（万元）<b id="drawVal">10 万</b></span><input type="range" id="drawRange" min="1" max="50" step="1" value="10"></label>
+        <div class="prepay-result" id="drawResult"></div>
+        <button class="btn btn-primary block" id="drawSubmit">提交支用意向</button>
+      </div>
+      <div id="drawStatus"></div>
+      <p class="disclaimer">授信额度为演示数据，实际额度、期限与利率以我行审批结果为准。</p>
+    </section>
+
+    <!-- 经营兴闪贷 -->
+    <section class="page" data-page="bizFlash">
+      <div class="renew-hero card">
+        <span class="hero-eyebrow">收单客户专属 · 个人经营贷</span>
+        <h2>经营兴闪贷</h2>
+        <p>基于收单流水与经营情况线上测算，随借随还</p>
+        <div class="renew-amount"><small>预估可贷额度</small><b id="bizPreLimit">¥500,000</b></div>
+        <div class="renew-tags"><span>无需抵押</span><span>按日计息</span><span>年利率 5.6% 起</span></div>
+      </div>
+      <div class="card form-card">
+        <h3>经营额度测算</h3>
+        <label class="field"><span>月均收单流水（万元）<b id="turnoverVal">30 万</b></span><input type="range" id="turnoverRange" min="2" max="200" step="1" value="30"></label>
+        <div class="prepay-result" id="bizEstimate"></div>
+      </div>
+      <div class="card form-card">
+        <h3>提交办理意向</h3>
+        <label class="field"><span>资金用途</span><select id="bizPurpose"><option>日常经营周转</option><option>进货采购</option><option>门店装修</option><option>其他合法经营用途</option></select></label>
+        <button class="btn btn-primary block" id="bizSubmit">提交经营兴闪贷意向</button>
+      </div>
+      <div id="bizStatus"></div>
+      <p class="disclaimer">演示测算，实际额度与利率以我行审批结果为准。</p>
+    </section>
+
+    <!-- 征信报告 -->
+    <section class="page" data-page="credit">
+      <div class="page-intro"><h2>个人征信报告</h2><p>信用状况概览与报告解读</p></div>
+      <div class="card credit-hero">
+        <div class="credit-score"><svg viewBox="0 0 200 110"><path class="gauge-bg" d="M20 100a80 80 0 0 1 160 0"/><path class="gauge-fg" id="gaugeFg" d="M20 100a80 80 0 0 1 160 0"/></svg><b id="creditScore">782</b><small>信用评分 · 优秀</small></div>
+        <div class="credit-meta"><div><span>报告更新时间</span><b id="creditDate">2026-12-01</b></div><div><span>数据来源</span><b>人行征信（演示）</b></div></div>
+      </div>
+      <div class="stat-grid">
+        <div class="card stat-item"><b id="creditOverdue">0</b><span>逾期次数</span></div>
+        <div class="card stat-item"><b>2</b><span>未结清贷款</span></div>
+        <div class="card stat-item"><b>2</b><span>近半年查询</span></div>
+        <div class="card stat-item"><b>3</b><span>在用信用卡</span></div>
+      </div>
+      <div class="section-title">信用养护建议</div>
+      <div class="card advice-list">
+        <p><svg class="icon"><use href="#i-check"></use></svg>保持按时还款，避免逾期记录</p>
+        <p><svg class="icon"><use href="#i-check"></use></svg>合理使用额度，负债率建议低于 50%</p>
+        <p><svg class="icon"><use href="#i-check"></use></svg>短期内避免频繁申请贷款或信用卡</p>
+      </div>
+      <button class="btn btn-primary block" id="viewCreditReport"><svg class="icon"><use href="#i-download"></use></svg>查看简版信用报告</button>
+      <p class="disclaimer">演示数据，不接入真实征信系统，不代表个人真实信用状况。</p>
+    </section>
+
+    <!-- 兴闪贷 -->
+    <section class="page" data-page="flash">
+      <div class="flash-hero card">
+        <span class="hero-eyebrow">兴闪贷 · 纯信用个人贷款</span>
+        <h2>最快 60 秒审批<br>资金灵活周转</h2>
+        <p>无需抵押 · 按日计息 · 随借随还</p>
+        <div class="flash-limit"><small>您的预估额度</small><b id="flashPreLimit">¥180,000</b></div>
+      </div>
+      <div class="card" id="whitelistCard"></div>
+      <div class="card form-card">
+        <h3>额度测算</h3>
+        <label class="field"><span>月收入（元）<b id="incomeVal">15,000</b></span><input type="range" id="incomeRange" min="3000" max="50000" step="1000" value="15000"></label>
+        <label class="field"><span>信用评分 <b id="scoreVal">782</b></span><input type="range" id="scoreRange" min="550" max="850" step="1" value="782"></label>
+        <div class="prepay-result" id="flashEstimate"></div>
+      </div>
+      <div class="card step-flow" id="flashSteps"></div>
+      <div class="card form-card" id="flashFormCard">
+        <h3>在线申请</h3>
+        <label class="field"><span>申请金额（元）</span><input type="number" id="flashAmount" value="100000" min="1000" step="1000"></label>
+        <div class="field"><span>借款期限</span><div class="chips" id="flashTerms"><button data-term="6">6 期</button><button data-term="12" class="active">12 期</button><button data-term="24">24 期</button><button data-term="36">36 期</button></div></div>
+        <label class="field"><span>资金用途</span><select id="flashPurpose"><option>日常消费</option><option>房屋装修</option><option>旅游出行</option><option>其他合法用途</option></select></label>
+        <button class="btn btn-primary block" id="flashSubmit">立即申请</button>
+      </div>
+      <div id="flashStatus"></div>
+      <p class="disclaimer">兴闪贷产品要素与申请条件以我行官方说明为准，本页面仅供功能演示。</p>
+    </section>
+
+    <!-- 示例客户 -->
+    <section class="page" data-page="customers">
+      <div class="page-intro"><h2>示例客户</h2><p>点击切换客户，查看存续、结清、新客与逾期等关怀场景</p></div>
+      <div class="stack" id="customerList"></div>
+      <div class="tip-card"><svg class="icon"><use href="#i-info"></use></svg><span>六位客户均为模拟数据：存续、已结清、全新客户、逾期、临期余额不足与高成长值。</span></div>
+    </section>
+
+    <!-- 消息中心 -->
+    <section class="page" data-page="messages">
+      <div class="page-intro"><h2>消息中心</h2><p>还款提醒与服务通知</p></div>
+      <div class="stack" id="messageList"></div>
+    </section>
+
+    <!-- 我的申请 -->
+    <section class="page" data-page="applications">
+      <div class="page-intro"><h2>我的申请</h2><p>授信支用、装修贷款与兴闪贷申请记录</p></div>
+      <div class="stack" id="applicationList"></div>
+    </section>
+
+    <!-- 我的 -->
+    <section class="page" data-page="profile">
+      <div class="profile-hero card">
+        <div class="profile-avatar" id="profileAvatar">张</div>
+        <div><h2><span id="profileName">张先生</span> <span class="level-chip" id="profileLevel">金卡会员</span></h2><p>客户编号 6229 **** 3386</p><small>专属客户经理：饶经理 · 兴业银行上海分行营业部</small></div>
+      </div>
+      <div class="profile-stats card"><div><b id="profileDays">1186</b><span>客户天数</span></div><div><b id="profilePoints">320</b><span>成长值</span></div><div><b id="profileRefs">2</b><span>已推荐</span></div></div>
+      <div class="menu-list card">
+        <button data-nav="customers"><span class="menu-ico"><svg class="icon"><use href="#i-user"></use></svg></span>示例客户切换<svg class="icon chevron"><use href="#i-chevron"></use></svg></button>
+        <button data-nav="applications"><span class="menu-ico"><svg class="icon"><use href="#i-loan"></use></svg></span>我的申请<svg class="icon chevron"><use href="#i-chevron"></use></svg></button>
+        <button data-nav="messages"><span class="menu-ico"><svg class="icon"><use href="#i-bell"></use></svg></span>消息中心<svg class="icon chevron"><use href="#i-chevron"></use></svg></button>
+        <button data-nav="houseCalendar"><span class="menu-ico"><svg class="icon"><use href="#i-calendar"></use></svg></span>住房贷款日历<svg class="icon chevron"><use href="#i-chevron"></use></svg></button>
+        <button data-nav="growth"><span class="menu-ico"><svg class="icon"><use href="#i-star"></use></svg></span>成长中心<svg class="icon chevron"><use href="#i-chevron"></use></svg></button>
+        <button data-nav="referral"><span class="menu-ico"><svg class="icon"><use href="#i-gift"></use></svg></span>客户推荐<svg class="icon chevron"><use href="#i-chevron"></use></svg></button>
+        <a href="https://work.weixin.qq.com/ca/cawcde9fcc7703e8e4" target="_blank" rel="noopener"><span class="menu-ico"><svg class="icon"><use href="#i-chart"></use></svg></span>企微咨询饶经理<svg class="icon chevron"><use href="#i-chevron"></use></svg></a>
+        <button data-nav="settings"><span class="menu-ico"><svg class="icon"><use href="#i-settings"></use></svg></span>设置<svg class="icon chevron"><use href="#i-chevron"></use></svg></button>
+      </div>
+      <p class="disclaimer">演示原型 · 数据保存在本机浏览器，不会上传，不涉及真实客户信息。</p>
+    </section>
+
+    <!-- 设置 -->
+    <section class="page" data-page="settings">
+      <div class="page-intro"><h2>设置</h2><p>提醒偏好与演示数据管理</p></div>
+      <div class="card about-card"><b>还款提醒</b><p>临期与余额不足提醒自动展示在首页，无需设置。余额不足按"距还款日不足 7 天，且自动还款卡余额无法覆盖未来 5 天应还款合计"自动判断；不涉及余额不足的客户不展示该项提醒。</p></div>
+      <div class="menu-list card">
+        <button id="clearData"><span class="menu-ico danger"><svg class="icon"><use href="#i-refresh"></use></svg></span>重置演示数据<svg class="icon chevron"><use href="#i-chevron"></use></svg></button>
+      </div>
+      <div class="card about-card"><b>关于本原型</b><p>面向个人贷款客户关怀场景的移动端演示应用，可静态部署于 GitHub Pages。所有客户信息、额度、提醒与申请记录均为模拟数据，与兴业银行官方系统无关。</p></div>
+    </section>
+
+  </main>
+
+  <nav class="tabbar" id="tabbar">
+    <button class="active" data-nav="home"><svg class="icon"><use href="#i-home"></use></svg><span>首页</span></button>
+    <button data-nav="loans"><svg class="icon"><use href="#i-loan"></use></svg><span>贷款</span></button>
+    <button data-nav="calc"><svg class="icon"><use href="#i-calc"></use></svg><span>计算器</span></button>
+    <button data-nav="growth"><svg class="icon"><use href="#i-growth"></use></svg><span>成长</span></button>
+    <button data-nav="profile"><svg class="icon"><use href="#i-user"></use></svg><span>我的</span></button>
+  </nav>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="sheet-overlay" id="sheetOverlay" hidden>
+  <div class="sheet">
+    <div class="sheet-head"><b id="sheetTitle">提示</b><button class="icon-btn" id="sheetClose" type="button" aria-label="关闭"><svg class="icon"><use href="#i-close"></use></svg></button></div>
+    <div class="sheet-body" id="sheetBody"></div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

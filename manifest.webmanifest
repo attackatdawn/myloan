@@ -1,0 +1,19 @@
+{
+  "name": "兴业银行个人贷款 · 客户关怀平台",
+  "short_name": "兴业银行个人贷款",
+  "description": "兴业银行个人贷款客户关怀演示：临期与余额不足提醒、住房贷款日历、授信额度、消费与经营兴闪贷、贴息测算与成长体系。",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f3f7fd",
+  "theme_color": "#0b5cff",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
