@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#124cc2" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <title>个人贷款 · 还款演示</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="frame.css" />
+  </head>
+  <body>
+    <div id="device">
+      <i></i><i></i><i></i>
+      <div id="screen">
+        <div id="phone">
+          <header>
+            <div class="wrap header-row">
+              <button class="brand" data-go="home" aria-label="兴业银行个人贷款首页">
+                <svg class="brand-art" viewBox="0 0 46 42" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="logo" x2=".65" y2="1">
+                      <stop stop-color="#1295ee" />
+                      <stop offset="1" stop-color="#1143b2" />
+                    </linearGradient>
+                  </defs>
+                  <g fill="url(#logo)" transform="skewX(-14) translate(6 0)">
+                    <path
+                      d="M3 2h16v8H9v8H0V6q0-4 3-4M22 2h14q4 0 4 4v4H22ZM0 21h12l9-8h19v8H26l-9 8H0zM0 32h18v8H4q-4 0-4-4zM21 32h10v-8h9v12q0 4-4 4H21Z"
+                    />
+                  </g>
+                </svg>
+                <span class="logotype">兴业银行<small>INDUSTRIAL BANK</small></span
+                ><i></i><strong>个人贷款</strong>
+              </button>
+              <div id="tools" class="user-tools"></div>
+            </div>
+          </header>
+          <main id="view"></main>
+          <footer>交互演示 · 模拟数据 · 不办理真实业务</footer>
+        </div>
+        <nav id="main-nav" aria-label="主导航"></nav>
+        <dialog id="panel" aria-labelledby="panel-title"></dialog>
+        <div role="status" id="toast"></div>
+      </div>
+    </div>
+    <script src="frame.js"></script>
+    <script src="../levels.js"></script>
+    <script src="model.js"></script>
+    <script src="art.js"></script>
+    <script src="calc.js"></script>
+    <script src="cases.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

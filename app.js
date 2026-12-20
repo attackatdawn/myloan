@@ -48,24 +48,20 @@
     return rows;
   }
 
-  var RETAIL_TIERS = [
-    { key: 'general', name: '一般', min: 0 }, { key: 'core', name: '核心', min: 100000 },
-    { key: 'silver', name: '白银', min: 300000 }, { key: 'gold', name: '黄金', min: 800000 },
-    { key: 'platinum', name: '白金', min: 1500000 }, { key: 'blackgold', name: '黑金', min: 3000000 },
-    { key: 'diamond', name: '钻石', min: 5000000 }
-  ];
-  function retail(tierKey, aum, tags) {
-    var tier = RETAIL_TIERS.filter(function (t) { return t.key === tierKey; })[0] || RETAIL_TIERS[0];
-    return { tierKey: tier.key, tierName: tier.name, aum: aum, tags: tags };
+  // 零售客户层级只取决于当月金融资产（元），与还款卡余额、成长值无关。
+  // 页面只接收层级名称，未分档时隐藏标识。业务标签只用于服务推荐。
+  function retailName(aum) {
+    var tier = LoanLevels.retailFor(aum);
+    return tier ? tier.name : '';
   }
   var CUSTOMERS = [
-    { id: 'zhang', name: '张先生', avatar: '张', label: '存续期客户', tagClass: '', scene: 'active', points: 320, rank: 86, loanDays: 1186, settledDays: 217, dueIn: 5, cardBalance: 1280, overdueDays: 0, retail: retail('blackgold', 3800000, ['按揭客户', '财富客户']), desc: '个人住房贷款单笔支用存续中，黑金层级客户，成长值持续累积' },
-    { id: 'li', name: '李女士', avatar: '李', label: '已结清客户', tagClass: '', scene: 'settled', points: 210, rank: 68, loanDays: 742, settledDays: 217, dueIn: 0, cardBalance: 0, overdueDays: 0, retail: retail('core', 280000, ['信用卡客户', '代发工资客户']), desc: '个人贷款已结清 217 天，自然还款积分已停止，签到与推荐仍可累积成长值' },
-    { id: 'sun', name: '孙女士', avatar: '孙', label: '全新客户', tagClass: 'new', scene: 'new', points: 0, rank: 8, loanDays: 0, settledDays: 0, dueIn: 0, cardBalance: 0, overdueDays: 0, retail: retail('general', 30000, ['信用卡客户']), desc: '尚未办理个人贷款，从了解产品、测算额度与贴息政策开始' },
-    { id: 'wang', name: '王先生', avatar: '王', label: '逾期客户', tagClass: 'danger', scene: 'active', points: 260, rank: 23, loanDays: 964, settledDays: 0, dueIn: -12, cardBalance: 0, overdueDays: 12, benefitsPaused: true, retail: retail('silver', 650000, ['代发工资客户']), desc: '个人住房贷款逾期 12 天，积分权益暂停，不推荐消费兴闪贷' },
-    { id: 'chen', name: '陈女士', avatar: '陈', label: '临期余额不足', tagClass: 'warn', scene: 'active', points: 410, rank: 74, loanDays: 531, settledDays: 0, dueIn: 3, cardBalance: 680, overdueDays: 0, retail: retail('gold', 1200000, ['按揭客户', '财富客户']), desc: '距还款日不足 5 天，自动还款卡余额不足，需提醒补足资金' },
-    { id: 'zhao', name: '赵先生', avatar: '赵', label: '钻石客户', tagClass: 'vip', scene: 'active', points: 1280, rank: 99, loanDays: 2135, settledDays: 0, dueIn: 18, cardBalance: 26000, overdueDays: 0, retail: retail('diamond', 12500000, ['按揭客户', '收单客户', '财富客户']), desc: '钻石层级收单客户，可推荐个人经营贷（经营兴闪贷）与住房装修贷款' },
-    { id: 'zhou', name: '周先生', avatar: '周', label: '白金客户', tagClass: 'vip', scene: 'active', points: 520, rank: 82, loanDays: 430, settledDays: 0, dueIn: 9, cardBalance: 30000, overdueDays: 0, retail: retail('platinum', 2200000, ['代发工资客户', '信用卡客户']), desc: '代发工资客户，个人消费贷款存续且无逾期，可推荐消费兴闪贷白名单' }
+    { id: 'zhang', name: '张先生', avatar: '张', label: '存续期客户', tagClass: '', scene: 'active', points: 320, rank: 86, loanDays: 1186, settledDays: 217, dueIn: 5, cardBalance: 1280, overdueDays: 0, retailName: retailName(3800000), tags: ['按揭客户'], desc: '个人住房贷款单笔支用存续中，成长值持续累积' },
+    { id: 'li', name: '李女士', avatar: '李', label: '已结清客户', tagClass: '', scene: 'settled', points: 210, rank: 68, loanDays: 742, settledDays: 217, dueIn: 0, cardBalance: 0, overdueDays: 0, retailName: retailName(280000), tags: ['信用卡客户', '代发工资客户'], desc: '个人贷款已结清 217 天，自然还款积分已停止，签到与推荐仍可累积成长值' },
+    { id: 'sun', name: '孙女士', avatar: '孙', label: '全新客户', tagClass: 'new', scene: 'new', points: 0, rank: 8, loanDays: 0, settledDays: 0, dueIn: 0, cardBalance: 0, overdueDays: 0, retailName: retailName(30000), tags: ['信用卡客户'], desc: '尚未办理个人贷款，从了解产品、测算额度与贴息政策开始' },
+    { id: 'wang', name: '王先生', avatar: '王', label: '逾期客户', tagClass: 'danger', scene: 'active', points: 260, rank: 23, loanDays: 964, settledDays: 0, dueIn: -12, cardBalance: 0, overdueDays: 12, benefitsPaused: true, retailName: retailName(650000), tags: ['代发工资客户'], desc: '个人住房贷款逾期 12 天，积分权益暂停，不推荐消费兴闪贷' },
+    { id: 'chen', name: '陈女士', avatar: '陈', label: '临期余额不足', tagClass: 'warn', scene: 'active', points: 410, rank: 74, loanDays: 531, settledDays: 0, dueIn: 3, cardBalance: 680, overdueDays: 0, retailName: retailName(1200000), tags: ['按揭客户'], desc: '距还款日不足 5 天，自动还款卡余额不足，需提醒补足资金' },
+    { id: 'zhao', name: '赵先生', avatar: '赵', label: '收单客户', tagClass: 'vip', scene: 'active', points: 1280, rank: 99, loanDays: 2135, settledDays: 0, dueIn: 18, cardBalance: 26000, overdueDays: 0, retailName: retailName(12500000), tags: ['按揭客户', '收单客户'], desc: '收单客户，可推荐个人经营贷（经营兴闪贷）与住房装修贷款' },
+    { id: 'zhou', name: '周先生', avatar: '周', label: '代发工资客户', tagClass: 'vip', scene: 'active', points: 520, rank: 82, loanDays: 430, settledDays: 0, dueIn: 9, cardBalance: 30000, overdueDays: 0, retailName: retailName(2200000), tags: ['代发工资客户', '信用卡客户'], desc: '代发工资客户，个人消费贷款存续且无逾期，可推荐消费兴闪贷白名单' }
   ];
 
   var SUBSIDY_PRESETS = {
@@ -140,10 +136,17 @@
       var parsed = JSON.parse(raw);
       var base = defaults();
       Object.keys(base).forEach(function (k) { if (parsed[k] !== undefined) base[k] = parsed[k]; });
-      base.customerPoints = Object.assign(pointMap(), parsed.customerPoints || {});
+      // 本机旧存档可能只有当前客户的成长值，按客户恢复并跳过无效数据。
+      base.customerPoints = pointMap();
+      CUSTOMERS.forEach(function (c) {
+        var points = parsed.customerPoints && parsed.customerPoints[c.id];
+        if (points === undefined && c.id === base.activeCustomer) points = parsed.points;
+        if (Number.isFinite(points) && points >= 0) base.customerPoints[c.id] = points;
+      });
       base.customerDates = Object.assign(dateMap(), parsed.customerDates || {});
       base.customerFlags = Object.assign({}, parsed.customerFlags || {});
       if (!CUSTOMERS.some(function (c) { return c.id === base.activeCustomer; })) base.activeCustomer = 'zhang';
+      base.points = base.customerPoints[base.activeCustomer];
       return base;
     } catch (e) { return defaults(); }
   }
@@ -166,15 +169,11 @@
     return { pct: pct, position: Math.round(92310 * (100 - pct) / 100) + 1, total: 92310 };
   }
 
-  var LEVELS = [
-    { name: '新客会员', min: 0 }, { name: '银卡会员', min: 100 }, { name: '金卡会员', min: 300 },
-    { name: '白金会员', min: 600 }, { name: '钻石会员', min: 1000 }
-  ];
+  // 成长权益按每位客户自己的成长值计算，切换客户或完成任务时独立更新。
+  var LEVELS = LoanLevels.benefitTiers;
   function levelInfo(points) {
-    var idx = 0;
-    for (var i = 0; i < LEVELS.length; i++) { if (points >= LEVELS[i].min) idx = i; }
-    var cur = LEVELS[idx];
-    var next = LEVELS[idx + 1] || null;
+    var cur = LoanLevels.benefitFor(points);
+    var next = LEVELS[LEVELS.indexOf(cur) + 1] || null;
     var span = next ? next.min - cur.min : 1;
     var progress = next ? Math.min(1, (points - cur.min) / span) : 1;
     return { name: cur.name, next: next ? next.name : '最高等级', need: next ? next.min - points : 0, progress: progress, nextMin: next ? next.min : points };
@@ -269,14 +268,13 @@
   /* ---------- 首页 ---------- */
   function renderHome() {
     var c = currentCustomer();
-    document.body.className = 'tier-' + c.retail.tierKey;
     var info = levelInfo(state.points);
     var rank = rankInfo();
     var activeDays = daysSince(state.loanStart);
     var settledDays = daysSince(state.settledDate);
     $('#homeName').textContent = c.name;
     $('#homeCustomerName').textContent = c.name;
-    $('#homeLevelChip').textContent = info.name;
+    $('#homeLevelChip').textContent = c.retailName;
     var status;
     if (isNew()) {
       status = '欢迎了解兴业银行个人贷款，您还没有贷款记录，先从了解产品与额度测算开始 <button class="link-inline" data-nav="calc">去测算</button>';
@@ -292,9 +290,9 @@
     $('#homeDaysLabel').textContent = isNew() ? '新客' : (isSettled() ? '结清后天数' : '陪伴天数');
     $('#homePoints').textContent = state.points;
     $('#homeRank').textContent = rank.pct + '%';
-    $('#homeGrowthTitle').textContent = info.name + ' · 成长值 ' + state.points;
+    $('#homeGrowthTitle').textContent = info.name + '权益 · 成长值 ' + state.points;
     $('#homeGrowthTip').textContent = isPaused() ? '权益暂停中，暂不累计成长值'
-      : (isSettled() ? '已结清客户可通过签到与推荐继续成长' : (info.need > 0 ? '再获 ' + info.need + ' 成长值即可升级' + info.next : '已达到最高等级，感谢您的信任'));
+      : (isSettled() ? '已结清客户可通过签到与推荐继续成长' : (info.need > 0 ? '再获 ' + info.need + ' 成长值即可升级至「' + info.next + '」' : '已达到最高权益层级，感谢您的信任'));
     $('#homeGrowthBar').style.width = Math.round(info.progress * 100) + '%';
     var tag = $('#homeCustomerTag');
     tag.textContent = c.label;
@@ -303,26 +301,13 @@
     $('#snapCount').textContent = isNew() ? '暂无个人贷款 · 从了解产品开始' : (isSettled() ? '个人贷款已结清 · 可了解消费兴闪贷' : '住房贷款单笔支用 · 消费贷款已结清');
     $('#snapMonthly').textContent = (isNew() || isSettled()) ? '¥0.00' : money(mortgageMonthly);
     $('#snapDue').textContent = isNew() ? '暂无待还款' : (isOverdue() ? '已逾期 ' + c.overdueDays + ' 天' : (c.dueIn > 0 ? '还款日 ' + dateText(addDays(today, c.dueIn)) : '暂无待还款'));
-    renderRetailCard();
     renderCareSuggestion();
     renderHomeReminders();
   }
 
-  function renderRetailCard() {
-    var c = currentCustomer();
-    var tierIndex = RETAIL_TIERS.map(function (t) { return t.key; }).indexOf(c.retail.tierKey);
-    var goldIndex = RETAIL_TIERS.map(function (t) { return t.key; }).indexOf('gold');
-    var medal = tierIndex >= goldIndex;
-    $('#retailCard').innerHTML =
-      '<div class="retail-top"><span>零售客户层级</span><b class="retail-tier">' + c.retail.tierName + '</b></div>' +
-      '<div class="retail-aum">上月综合金融资产月日均 <strong>' + money(c.retail.aum) + '</strong></div>' +
-      '<div class="retail-tags">' + c.retail.tags.map(function (t) { return '<span>' + t + '</span>'; }).join('') + '</div>' +
-      (medal ? '<div class="retail-medal"><svg class="icon"><use href="#i-star"></use></svg>已解锁「' + c.retail.tierName + '」层级勋章</div>' : '<div class="retail-medal locked">黄金及以上层级可解锁专属勋章</div>');
-  }
-
   function renderCareSuggestion() {
     var c = currentCustomer();
-    var tags = c.retail.tags;
+    var tags = c.tags;
     var cards = [];
     if (isOverdue()) {
       cards.push('<div class="care-suggest danger"><span class="care-ico"><svg class="icon"><use href="#i-alert"></use></svg></span><div><b>还款关怀 · 请及时还款</b><small>逾期 ' + c.overdueDays + ' 天，积分权益暂停。请尽快补足资金完成还款。</small></div><button class="btn btn-primary btn-sm" data-action="reply-repay">提醒客户还款</button></div>');
@@ -336,9 +321,6 @@
       if (tags.indexOf('按揭客户') >= 0) {
         var info = houseInfo();
         cards.push('<div class="care-suggest"><span class="care-ico"><svg class="icon"><use href="#i-calendar"></use></svg></span><div><b>交房关怀 · ' + info.shortLabel + '装修窗口已开启</b><small>' + info.careText + '</small></div><button class="btn btn-primary btn-sm" data-nav="decorLoan">去测算</button></div>');
-      }
-      if (tags.indexOf('财富客户') >= 0) {
-        cards.push('<div class="care-suggest"><span class="care-ico"><svg class="icon"><use href="#i-star"></use></svg></span><div><b>财富客户礼遇 · 层级勋章已解锁</b><small>黄金及以上零售层级可获得专属勋章，更多兑换权益活动敬请期待。</small></div><button class="btn btn-outline btn-sm" data-nav="growth">查看勋章</button></div>');
       }
     }
     if (isNew()) {
@@ -643,11 +625,9 @@
     var info = levelInfo(state.points);
     var rank = rankInfo();
     var c = currentCustomer();
-    var tierIndex = RETAIL_TIERS.map(function (t) { return t.key; }).indexOf(c.retail.tierKey);
-    var goldIndex = RETAIL_TIERS.map(function (t) { return t.key; }).indexOf('gold');
     $('#growthLevel').textContent = info.name;
     $('#growthPoints').textContent = '成长值 ' + state.points + ' / ' + info.nextMin;
-    $('#growthNext').textContent = info.need > 0 ? '再获 ' + info.need + ' 成长值升级' + info.next : '已达到最高等级';
+    $('#growthNext').textContent = info.need > 0 ? '再获 ' + info.need + ' 成长值升级至「' + info.next + '」' : '已达到最高权益层级';
     $('#ringText').textContent = Math.round(info.progress * 100) + '%';
     $('#ringFg').style.strokeDashoffset = String(314 * (1 - info.progress));
     $('#rankPercent').textContent = rank.pct + '%';
@@ -669,19 +649,17 @@
           : '<button class="btn btn-primary" data-task="' + t.id + '" ' + (t.nav ? 'data-task-nav="' + t.nav + '"' : '') + '>' + t.action + '</button>');
       return '<div class="task-row ' + (done || blocked ? 'done' : '') + '"><span class="task-ico"><svg class="icon"><use href="#' + t.icon + '"></use></svg></span><div><b>' + t.title + '</b><small>' + t.desc + '</small></div><span class="task-points">+' + t.points + '</span>' + btn + '</div>';
     }).join('');
-    var benefits = [
-      { icon: 'i-card', name: '专属利率优惠', desc: '金卡及以上可享消费类与经营类贷款优惠' },
-      { icon: 'i-clock', name: '优先审批通道', desc: '申请资料优先处理' },
-      { icon: 'i-phone', name: '一对一客户经理', desc: '饶经理在线答疑' },
-      { icon: 'i-gift', name: '成长积分礼遇', desc: '积分可兑换专属权益' }
-    ];
-    $('#benefitGrid').innerHTML = benefits.map(function (b) { return '<div class="benefit"><svg class="icon"><use href="#' + b.icon + '"></use></svg><b>' + b.name + '</b><small>' + b.desc + '</small></div>'; }).join('');
+    // 用成长值展示演示权益的解锁状态，逾期时只暂停权益，不限制基础还款服务。
+    var perkIcons = ['i-bell', 'i-loan', 'i-card', 'i-phone', 'i-gift'];
+    $('#benefitGrid').innerHTML = LEVELS.map(function (level, i) {
+      var status = state.points < level.min ? '还差 ' + (level.min - state.points) + ' 成长值' : (isPaused() ? '已暂停' : '已解锁');
+      return '<div class="benefit"><svg class="icon"><use href="#' + perkIcons[i] + '"></use></svg><b>' + level.perk + '</b><small>' + level.name + ' · ' + status + '</small></div>';
+    }).join('');
     var badges = [
-      { icon: '🌱', name: '新芽初生', ok: true }, { icon: '📅', name: '守约达人', ok: !isOverdue() && state.points >= 100 },
+      { icon: '🌱', name: '新芽初生', ok: true }, { icon: '📅', name: '守约达人', ok: !isOverdue() && state.points >= LEVELS[1].min },
       { icon: '🤝', name: '推荐先锋', ok: state.refCount >= 3 }, { icon: '🏠', name: '安居伙伴', ok: !isNew() },
       { icon: '⚡', name: '闪贷体验', ok: !!state.doneTasks.flash }, { icon: '🧾', name: '征信明白人', ok: !!state.doneTasks.credit },
-      { icon: '💎', name: '白金客户', ok: state.points >= 600 }, { icon: '👑', name: '钻石客户', ok: state.points >= 1000 },
-      { icon: '🏅', name: c.retail.tierName + '勋章', ok: tierIndex >= goldIndex }
+      { icon: '⛵', name: LEVELS[3].name + '权益', ok: state.points >= LEVELS[3].min }, { icon: '🌊', name: LEVELS[4].name + '权益', ok: state.points >= LEVELS[4].min }
     ];
     $('#badgeGrid').innerHTML = badges.map(function (b) { return '<div class="badge ' + (b.ok ? '' : 'locked') + '"><i>' + (b.ok ? b.icon : '?') + '</i><small>' + b.name + '</small></div>'; }).join('');
     $('#growthLog').innerHTML = state.log.slice(0, 8).map(function (x) { return '<div class="log-item"><i class="log-dot"></i><div><small>' + x.date + '</small><b>' + x.text + '</b></div></div>'; }).join('');
@@ -705,11 +683,12 @@
   function renderCustomers() {
     $('#customerList').innerHTML = CUSTOMERS.map(function (c) {
       var active = c.id === state.activeCustomer;
+      var points = state.customerPoints[c.id];
       var meta = c.scene === 'new' ? '全新客户 · 待了解产品' : (c.scene === 'settled' ? '已结清 ' + c.settledDays + ' 天' : (c.dueIn < 0 ? '逾期 ' + c.overdueDays + ' 天' : '距还款日 ' + c.dueIn + ' 天'));
       return '<button class="customer-card ' + (active ? 'active' : '') + '" data-customer="' + c.id + '">' +
-        '<span class="customer-head"><span class="customer-avatar">' + c.avatar + '</span><span><b>' + c.name + '</b><small>' + c.label + '</small></span><span class="status-pill ' + (c.tagClass === 'danger' ? 'overdue' : '') + '">' + (active ? '当前客户' : '切换') + '</span></span>' +
+        '<span class="customer-head"><span class="customer-avatar">' + c.avatar + '</span><span><b>' + c.name + '</b><small>' + c.label + (c.retailName ? ' · ' + c.retailName : '') + '</small></span><span class="status-pill ' + (c.tagClass === 'danger' ? 'overdue' : '') + '">' + (active ? '当前客户' : '切换') + '</span></span>' +
         '<span class="customer-desc">' + c.desc + '</span>' +
-        '<span class="customer-meta"><span>成长值 ' + c.points + '</span><span>击败 ' + c.rank + '% 客户</span><span>' + meta + '</span></span>' +
+        '<span class="customer-meta"><span>' + LoanLevels.benefitFor(points).name + '权益 · 成长值 ' + points + '</span><span>击败 ' + c.rank + '% 客户</span><span>' + meta + '</span></span>' +
         '</button>';
     }).join('');
   }
@@ -786,7 +765,8 @@
     var info = levelInfo(state.points);
     $('#profileAvatar').textContent = c.avatar;
     $('#profileName').textContent = c.name;
-    $('#profileLevel').textContent = info.name;
+    $('#profileLevel').textContent = c.retailName;
+    $('#profileBenefit').textContent = info.name + '权益';
     $('#profileDays').textContent = isNew() ? 0 : daysSince(state.loanStart);
     $('#profilePoints').textContent = state.points;
     $('#profileRefs').textContent = state.refCount;

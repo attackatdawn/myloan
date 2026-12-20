@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 310 132">
+<defs>
+ <linearGradient id="fade"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".19" stop-color="#fff"/></linearGradient>
+ <mask id="edge"><path fill="url(#fade)" d="M0 0h310v132H0Z"/></mask>
+ <linearGradient id="city" x2="0" y2="1"><stop stop-color="#b0d5ff"/><stop offset="1" stop-color="#d9edff"/></linearGradient>
+ <linearGradient id="base" x2=".17" y2=".95"><stop stop-color="#a3cbfa"/><stop offset="1" stop-color="#e2efff"/></linearGradient>
+ <linearGradient id="roof" x1=".3" y1="0" x2=".55" y2="1"><stop stop-color="#80bbff"/><stop offset=".25" stop-color="#4e93ff"/><stop offset="1" stop-color="#1a5de2"/></linearGradient>
+ <linearGradient id="tile" x2=".7" y2=".9"><stop stop-color="#578de8"/><stop offset=".45" stop-color="#cce6ff"/><stop offset="1" stop-color="#a4ccfa"/></linearGradient>
+ <linearGradient id="face" x2=".3" y2="1"><stop stop-color="#9bbef4"/><stop offset=".5" stop-color="#feffff"/><stop offset="1" stop-color="#e4f1ff"/></linearGradient>
+ <linearGradient id="glass" x1=".1" x2=".9" y2="1"><stop stop-color="#1640a0"/><stop offset=".47" stop-color="#397ce3"/><stop offset="1" stop-color="#94defe"/></linearGradient>
+ <linearGradient id="tree" x1="1" x2=".4" y2="1"><stop stop-color="#7cd1fc"/><stop offset=".65" stop-color="#388bf2"/><stop offset="1" stop-color="#1958cb"/></linearGradient>
+ <linearGradient id="metal" x1=".1" x2=".6" y2="1"><stop stop-color="#f4a73f"/><stop offset=".22" stop-color="#fff2ba"/><stop offset=".4" stop-color="#ffd374"/><stop offset=".74" stop-color="#f2a83b"/><stop offset="1" stop-color="#ffdd83"/></linearGradient>
+ <linearGradient id="rim" x1="0" x2=".24" y2="1"><stop stop-color="#e29231"/><stop offset=".5" stop-color="#ac5e23"/><stop offset=".77" stop-color="#e39635"/><stop offset="1" stop-color="#a95c1f"/></linearGradient>
+ <radialGradient id="shadow"><stop stop-color="#3672ca" stop-opacity=".43"/><stop offset="1" stop-color="#689ae6" stop-opacity="0"/></radialGradient>
+ <g id="sapling">
+   <path fill="url(#tree)" d="M0-2C-19-2-8-42 0-42S17-2 0-2Z"/>
+   <path d="M0-32V4M0-16l-5-6m5 10 5-6" fill="none" stroke="#1448a5" stroke-width="1.1" stroke-linecap="round"/>
+ </g>
+ <g id="bush"><ellipse rx="13" ry="8" fill="url(#tree)"/><circle cx="10" cy="2" r="6" fill="url(#tree)"/></g>
+ <path id="key" fill-rule="evenodd" d="M-17-5A18.5 18.5 0 1 1-17 5H-46V11H-53V5H-59V14H-66V5H-71L-76 0-71-5ZM0-10a10 10 0 1 0 0 20A10 10 0 1 0 0-10Z"/>
+</defs>
+<g mask="url(#edge)">
+ <g fill="#fff">
+  <path d="M30 38a9 6 0 0 1 10-6 12 12 0 0 1 23 1 7 6 0 0 1 9 5Z"/>
+  <path d="M232 21q0-6 9-5c2-9 18-13 22 1q10-1 11 4Z"/>
+  <path d="M79 22q0-4 6-3 6-12 13 0 7-1 8 3Z" opacity=".7"/>
+ </g>
+ <path fill="url(#city)" opacity=".7" d="M0 105V69H10V58H25V75H34V51H51V77H59V60H67V44H71V39H79V44H83V80H90V58H109V78H222V54H237V70H243V44H256V63H265V38H270V32H279V38H283V67H292V54H303V70H310V105Z"/>
+ <path fill="#b0d7ff" d="M0 102V83Q5 68 20 77T71 76Q90 66 111 85L241 86Q254 63 275 76T310 77V100Z"/>
+ <path fill="url(#base)" d="M0 100Q61 81 130 94C214 109 247 82 310 90V137H0Z"/>
+ <ellipse cx="175" cy="106" rx="126" ry="25" fill="url(#shadow)"/>
+ <use href="#sapling" transform="translate(92 90) scale(.88 1.3)"/>
+ <use href="#sapling" transform="translate(262 92) scale(1.2 1.38)"/>
+ <use href="#sapling" transform="translate(280 96) scale(.86 .94)"/>
+ <use href="#bush" transform="translate(281 95) scale(.91)"/>
+ <path fill="#809fdd" d="M78 94l84-18 103 19v4l-100 22-87-20Z"/>
+ <path fill="#f6fcff" d="M78 94l84-18 103 19-100 23Z"/>
+ <path fill="url(#face)" d="M163 55l45-32 40 23v50l-85 19Z"/>
+ <path fill="url(#tile)" d="M111 43l52 12v60l-52-13Z"/>
+ <path fill="url(#glass)" d="M178 54l29-21 27 16v41l-56 13Z"/>
+ <path fill="#b7e8ff" opacity=".29" d="M203 36l4-3 12 7-41 43V61Zm21 7 4 3-50 53v-7Z"/>
+ <path stroke="#d8ecff" stroke-width="1.7" d="M207 33v63m-15-53v57m29-60v54"/>
+ <path fill="url(#glass)" d="M116 53l41 10v18l-41-10Z"/>
+ <path stroke="#b7d8ff" stroke-width="1.7" d="M130 56v18m13-15v19"/>
+ <path fill="#07379f" d="M102 41l58 13 47-33 49 26v5l-49-24-47 32-58-14Z"/>
+ <path fill="url(#roof)" d="M102 41l48-30 57 10-47 34Z"/>
+ <path d="M112 43l47-30m-37 33 47-32m-37 34 47-32m-36 34 47-32m-38 34 47-32" stroke="#bbdefb" stroke-width=".6" opacity=".48"/>
+ <path fill="#0b48c8" d="M160 55l47-34 49 26v5l-49-26-47 34Z"/>
+ <path fill="none" stroke="#a1dbff" stroke-width="1.1" d="M103 41l57 14 47-34 49 26"/>
+ <path fill="#2463cd" d="M101 68l52 12v32l-52-12Z"/>
+ <path fill="url(#glass)" d="M110 74l38 9v26l-38-9Z"/>
+ <path stroke="#b6dcfe" stroke-width="1.4" d="M122 77v26m13-23v26"/>
+ <path fill="url(#tile)" d="M101 69l8 2v31l-8-2Zm47 12 8 2v31l-8-2Z"/>
+ <path fill="#fff" d="M156 83l9-2v31l-9 2Z"/>
+ <path fill="#608fdf" d="M99 65l57 12 88-19v7l-88 19-57-13Z"/>
+ <path fill="#fff" d="M156 77l95-21v6l-95 21Z"/>
+ <path fill="#eaf8ff" d="M99 65l12-2 52 12-7 2Z"/>
+ <path fill="#b1d6ff" d="M99 65l57 12v6L99 71Z"/>
+ <path fill="#bfdfff" opacity=".55" d="M156 68l95-21v9l-95 21Z"/>
+ <path fill="none" stroke="#fff" stroke-width="1" d="M156 77v-9l95-21m-82 27v-9m24 4v-9m24 4v-9m24 4v-9"/>
+ <path fill="#d7eaff" d="M182 104l49-11 12 3-50 11Z"/>
+ <path fill="#a4c7f6" d="M193 107l50-11v3l-50 11Z"/>
+ <use href="#sapling" transform="translate(82 99) scale(1.28 1.1)"/>
+ <use href="#bush" transform="translate(70 98) scale(.86)"/>
+ <use href="#bush" transform="translate(112 105)"/>
+ <use href="#bush" transform="translate(133 111) scale(.85 .8)"/>
+ <ellipse fill="url(#shadow)" cx="220" cy="115" rx="79" ry="11"/>
+ <g transform="translate(249 80) rotate(-29)">
+   <use href="#key" x="1" y="3.6" fill="#835228" opacity=".48"/>
+   <use href="#key" y="3" fill="url(#rim)" stroke="#ba6f25"/>
+   <use href="#key" fill="url(#metal)" stroke="#fff5bd" stroke-width=".9"/>
+   <path stroke="#ffedac" d="M-71-2h53"/>
+   <path stroke="#e28b2a" d="M-70 0h51"/>
+   <path stroke="#ffda88" stroke-width="1" d="M-25-5V6m3-11V6"/>
+   <circle r="12" fill="none" stroke="#ffedb1" stroke-width=".8"/>
+   <path fill="none" stroke="#fff6dc" stroke-width="1.3" d="M-14-9A17 17 0 0 1 9-14"/>
+ </g>
+</g>
+</svg>

@@ -62,7 +62,7 @@
       <div class="hero card">
         <div class="hero-top">
           <span class="hero-eyebrow">个人贷款客户关怀</span>
-          <span class="level-chip" id="homeLevelChip">金卡会员</span>
+          <span class="level-chip" id="homeLevelChip"></span>
         </div>
         <h1 class="hero-title">您好，<span id="homeName">张先生</span></h1>
         <p class="hero-status" id="homeStatus">您已成为我行个人贷款客户 <b>1186</b> 天</p>
@@ -72,12 +72,11 @@
           <div><strong id="homeRank">86%</strong><span>击败全行客户</span></div>
         </div>
         <div class="hero-switches">
+          <a class="btn btn-outline btn-sm" href="./mobile/"><svg class="icon" aria-hidden="true"><use href="#i-wallet"></use></svg>今日还款演示</a>
           <button class="customer-switch" data-nav="customers"><svg class="icon"><use href="#i-user"></use></svg><span id="homeCustomerName">张先生</span><svg class="icon chevron"><use href="#i-chevron"></use></svg></button>
         </div>
         <div class="hero-orb"></div>
       </div>
-
-      <div class="card retail-card" id="retailCard"></div>
 
       <div class="section-title">我的个人贷款 <span class="section-sub">存续与结清情况一览</span></div>
       <button class="loan-snapshot card" data-nav="loans">
@@ -122,7 +121,7 @@
 
       <button class="growth-mini card" data-nav="growth">
         <span class="growth-mini-ico"><svg class="icon"><use href="#i-growth"></use></svg></span>
-        <span class="growth-mini-body"><b id="homeGrowthTitle">金卡会员 · 成长值 320</b><small id="homeGrowthTip">再获 280 成长值即可升级白金会员</small><i class="progress"><em id="homeGrowthBar" style="width:53%"></em></i></span>
+        <span class="growth-mini-body"><b id="homeGrowthTitle"></b><small id="homeGrowthTip"></small><i class="progress"><em id="homeGrowthBar" style="width:53%"></em></i></span>
         <svg class="icon chevron"><use href="#i-chevron"></use></svg>
       </button>
 
@@ -240,7 +239,7 @@
     <section class="page" data-page="growth">
       <div class="growth-hero card">
         <div class="ring" id="levelRing"><svg viewBox="0 0 120 120"><circle class="ring-bg" cx="60" cy="60" r="50"/><circle class="ring-fg" id="ringFg" cx="60" cy="60" r="50"/></svg><span id="ringText">53%</span></div>
-        <div class="growth-hero-text"><small>当前等级</small><h2 id="growthLevel">金卡会员</h2><p id="growthPoints">成长值 320 / 600</p><span id="growthNext">再获 280 成长值升级白金会员</span></div>
+        <div class="growth-hero-text"><small>成长权益层级</small><h2 id="growthLevel"></h2><p id="growthPoints"></p><span id="growthNext"></span></div>
       </div>
       <div class="card rank-card" id="rankCard">
         <div class="rank-top"><span>全行排名 · 个人贷款客户</span><b id="rankTopPct">前 14%</b></div>
@@ -252,7 +251,7 @@
       <div id="settledNote"></div>
       <div class="section-title">成长任务 <span class="section-sub">完成任务，解锁权益</span></div>
       <div class="stack" id="taskList"></div>
-      <div class="section-title">会员权益</div>
+      <div class="section-title">成长权益 <span class="section-sub">基础还款服务始终可用</span></div>
       <div class="benefit-grid" id="benefitGrid"></div>
       <div class="card coming-soon"><svg class="icon"><use href="#i-spark"></use></svg><div><b>零贷积分 × 兴业银行「兴成长」兑换权益</b><small>相关活动正在计划中，敬请期待。届时成长值可兑换更多专属权益。</small></div></div>
       <div class="section-title">我的徽章</div>
@@ -372,7 +371,7 @@
     <section class="page" data-page="customers">
       <div class="page-intro"><h2>示例客户</h2><p>点击切换客户，查看存续、结清、新客与逾期等关怀场景</p></div>
       <div class="stack" id="customerList"></div>
-      <div class="tip-card"><svg class="icon"><use href="#i-info"></use></svg><span>六位客户均为模拟数据：存续、已结清、全新客户、逾期、临期余额不足与高成长值。</span></div>
+      <div class="tip-card"><svg class="icon"><use href="#i-info"></use></svg><span>所有客户及业务记录均为演示数据。</span></div>
     </section>
 
     <!-- 消息中心 -->
@@ -391,7 +390,7 @@
     <section class="page" data-page="profile">
       <div class="profile-hero card">
         <div class="profile-avatar" id="profileAvatar">张</div>
-        <div><h2><span id="profileName">张先生</span> <span class="level-chip" id="profileLevel">金卡会员</span></h2><p>客户编号 6229 **** 3386</p><small>专属客户经理：饶经理 · 兴业银行上海分行营业部</small></div>
+        <div><h2><span id="profileName">张先生</span> <span class="status-pill" id="profileLevel"></span></h2><p>客户编号 6229 **** 3386</p><small>专属客户经理：饶经理 · 兴业银行上海分行营业部</small></div>
       </div>
       <div class="profile-stats card"><div><b id="profileDays">1186</b><span>客户天数</span></div><div><b id="profilePoints">320</b><span>成长值</span></div><div><b id="profileRefs">2</b><span>已推荐</span></div></div>
       <div class="menu-list card">
@@ -399,7 +398,7 @@
         <button data-nav="applications"><span class="menu-ico"><svg class="icon"><use href="#i-loan"></use></svg></span>我的申请<svg class="icon chevron"><use href="#i-chevron"></use></svg></button>
         <button data-nav="messages"><span class="menu-ico"><svg class="icon"><use href="#i-bell"></use></svg></span>消息中心<svg class="icon chevron"><use href="#i-chevron"></use></svg></button>
         <button data-nav="houseCalendar"><span class="menu-ico"><svg class="icon"><use href="#i-calendar"></use></svg></span>住房贷款日历<svg class="icon chevron"><use href="#i-chevron"></use></svg></button>
-        <button data-nav="growth"><span class="menu-ico"><svg class="icon"><use href="#i-star"></use></svg></span>成长中心<svg class="icon chevron"><use href="#i-chevron"></use></svg></button>
+        <button data-nav="growth"><span class="menu-ico"><svg class="icon"><use href="#i-star"></use></svg></span>成长中心 · <span id="profileBenefit"></span><svg class="icon chevron"><use href="#i-chevron"></use></svg></button>
         <button data-nav="referral"><span class="menu-ico"><svg class="icon"><use href="#i-gift"></use></svg></span>客户推荐<svg class="icon chevron"><use href="#i-chevron"></use></svg></button>
         <a href="https://work.weixin.qq.com/ca/cawcde9fcc7703e8e4" target="_blank" rel="noopener"><span class="menu-ico"><svg class="icon"><use href="#i-chart"></use></svg></span>企微咨询饶经理<svg class="icon chevron"><use href="#i-chevron"></use></svg></a>
         <button data-nav="settings"><span class="menu-ico"><svg class="icon"><use href="#i-settings"></use></svg></span>设置<svg class="icon chevron"><use href="#i-chevron"></use></svg></button>
@@ -436,6 +435,7 @@
   </div>
 </div>
 
+<script src="./levels.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

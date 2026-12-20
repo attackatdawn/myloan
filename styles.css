@@ -102,6 +102,7 @@ input, select { outline: none; }
 .hero-top { display: flex; align-items: center; justify-content: space-between; position: relative; z-index: 1; }
 .hero-eyebrow { font-size: 11px; letter-spacing: 1.4px; color: rgba(255,255,255,.78); }
 .level-chip { font-size: 10px; font-weight: 700; padding: 4px 10px; border-radius: 20px; background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.28); color: #fff; white-space: nowrap; }
+.level-chip:empty, #profileLevel:empty { display: none; }
 .hero-title { position: relative; z-index: 1; margin: 18px 0 2px; font-size: 24px; font-weight: 700; letter-spacing: 0.5px; }
 .hero-status { position: relative; z-index: 1; margin: 0; min-height: 22px; font-size: 12px; color: rgba(255,255,255,.86); }
 .hero-status b { font-size: 16px; color: #ffe08a; margin: 0 2px; }
@@ -110,10 +111,6 @@ input, select { outline: none; }
 .hero-metrics > div + div { border-left: 1px solid rgba(255,255,255,.18); padding-left: 14px; }
 .hero-metrics strong { font-size: 20px; line-height: 1.2; }
 .hero-metrics span { font-size: 10px; color: rgba(255,255,255,.7); }
-.scene-switch { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 4px; margin-top: 14px; padding: 3px; background: rgba(4, 38, 110, .35); border-radius: 8px; }
-.scene-switch button { font-size: 10px; color: rgba(255,255,255,.75); padding: 4px 8px; border-radius: 6px; }
-.scene-switch button.active { background: rgba(255,255,255,.92); color: var(--brand-dark); font-weight: 700; }
-.scene-switch span { font-size: 9px; color: rgba(255,255,255,.55); margin-left: 4px; }
 
 /* 首页提醒 */
 .home-alert { display: flex; gap: 10px; padding: 13px 14px; margin-bottom: 8px; border-radius: 14px; background: #fff; box-shadow: var(--shadow); border-left: 3px solid var(--amber); }
@@ -155,7 +152,7 @@ input, select { outline: none; }
 .manager-info span { display: inline-flex; align-items: center; gap: 5px; font-size: 10px; color: var(--green); margin-top: 4px; }
 .manager-info span i { width: 6px; height: 6px; border-radius: 50%; background: var(--green); }
 .manager-actions { grid-column: 1 / -1; display: flex; gap: 8px; margin-top: 10px; }
-.manager-actions .btn { flex: 1; }
+.manager-actions .btn { flex: 1; padding: 8px 6px; font-size: 11px; }
 .growth-mini { width: 100%; display: flex; align-items: center; gap: 11px; margin-top: 14px; padding: 14px; text-align: left; }
 .growth-mini-ico { width: 36px; height: 36px; border-radius: 12px; display: grid; place-items: center; background: #fff3e3; color: #e7921e; }
 .growth-mini-body { flex: 1; min-width: 0; }
@@ -165,7 +162,7 @@ input, select { outline: none; }
 .progress em { display: block; height: 100%; border-radius: 6px; background: linear-gradient(90deg, #ffc25e, #f39c12); }
 
 /* 通用按钮 */
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 11px 16px; border-radius: 12px; font-size: 13px; font-weight: 600; transition: transform .12s ease; }
+.btn { display: inline-flex; text-decoration: none; align-items: center; justify-content: center; gap: 6px; padding: 11px 16px; border-radius: 12px; font-size: 13px; font-weight: 600; transition: transform .12s ease; }
 .btn:active { transform: scale(.97); }
 .btn .icon { width: 16px; height: 16px; }
 .btn-primary { background: linear-gradient(120deg, #0b5cff, #2b86ff); color: #fff; box-shadow: 0 6px 16px rgba(11,92,255,.22); }
@@ -302,6 +299,7 @@ input[type="range"]::-moz-range-thumb { width: 12px; height: 12px; border-radius
 .task-row.done { opacity: .65; }
 .benefit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .benefit { padding: 13px; background: #fff; border-radius: 14px; box-shadow: var(--shadow); }
+.benefit:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .benefit .icon { color: var(--amber); margin-bottom: 6px; }
 .benefit b { display: block; font-size: 12px; }
 .benefit small { display: block; font-size: 10px; color: var(--muted); margin-top: 2px; }
@@ -429,11 +427,11 @@ input[type="range"]::-moz-range-thumb { width: 12px; height: 12px; border-radius
 .sheet-body { padding: 4px 18px 16px; }
 
 /* 客户切换与个人贷款概览 */
-.hero-switches { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 14px; }
-.hero-switches .scene-switch { margin-top: 0; }
-.customer-switch { display: inline-flex; align-items: center; gap: 4px; flex: none; padding: 6px 8px; border-radius: 8px; font-size: 10px; color: #fff; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.28); }
+.hero-switches { position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: 14px; }
+.hero-switches .btn, .customer-switch { min-height: 44px; }
+.customer-switch { display: inline-flex; align-items: center; gap: 4px; flex: none; padding: 6px 8px; border-radius: 8px; font-size: 12px; color: #fff; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.28); }
 .customer-switch .icon { width: 13px; height: 13px; }
-.customer-switch .chevron { width: 12px; height: 12px; opacity: .8; }
+.customer-switch .chevron { color: inherit; width: 12px; height: 12px; opacity: .8; }
 .status-warn { display: block; margin-top: 5px; font-size: 10px; color: #ffe08a; }
 .loan-snapshot { position: relative; width: 100%; display: block; text-align: left; padding: 15px 16px; overflow: hidden; }
 .snap-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
@@ -449,9 +447,7 @@ input[type="range"]::-moz-range-thumb { width: 12px; height: 12px; border-radius
 .cust-tag.vip { background: #f0eaff; color: #7a4fd0; }
 .quick-ico.teal { background: linear-gradient(145deg, #4dd0c4, #0d9e93); }
 .quick-ico.slate { background: linear-gradient(145deg, #8fa8c8, #5d7a9e); }
-.btn { text-decoration: none; }
 .manager-actions a { text-decoration: none; }
-.manager-actions .btn { padding: 8px 6px; font-size: 11px; }
 .status-pill.overdue { background: #ffedf0; color: var(--danger); }
 
 /* 全行排名与权益暂停 */
@@ -490,7 +486,6 @@ input[type="range"]::-moz-range-thumb { width: 12px; height: 12px; border-radius
 .menu-list button + a, .menu-list a + button, .menu-list a + a { border-top: 1px solid var(--line); }
 
 /* 关怀建议与结清规则 */
-.hero-switches { justify-content: flex-end; }
 .care-suggest { display: flex; align-items: flex-start; gap: 10px; padding: 13px 14px; margin-top: 10px; border-radius: 14px; background: linear-gradient(110deg, #edf5ff, #f8fbff); border: 1px solid #dde9ff; box-shadow: var(--shadow); }
 .care-suggest.danger { background: #fff3f4; border-color: #ffdce1; }
 .care-ico { width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; flex: none; background: #fff; color: var(--brand); }
@@ -529,30 +524,6 @@ input[type="range"]::-moz-range-thumb { width: 12px; height: 12px; border-radius
 .month-cell b { display: block; font-size: 12px; }
 .month-cell small { display: block; font-size: 9px; margin-top: 2px; }
 
-/* 零售客户层级皮肤 */
-.tier-silver { --brand: #3f6fa8; --brand-dark: #2a5485; --brand-light: #eaf1f8; }
-.tier-gold { --brand: #b88416; --brand-dark: #8a5f08; --brand-light: #fff5df; }
-.tier-platinum { --brand: #6a5bd8; --brand-dark: #4c3fa8; --brand-light: #efecff; }
-.tier-blackgold { --brand: #123a6b; --brand-dark: #0b2447; --brand-light: #e7eef8; }
-.tier-diamond { --brand: #0aa5b5; --brand-dark: #087a88; --brand-light: #e2f8fa; }
-.tier-silver .hero { background: linear-gradient(132deg, #456687, #5c83ad 55%, #a8c3dd); }
-.tier-gold .hero { background: linear-gradient(132deg, #8a5f08, #c9951f 55%, #f0c45c); }
-.tier-platinum .hero { background: linear-gradient(132deg, #4c3fa8, #7a6bf5 55%, #b1a6ff); }
-.tier-blackgold .hero { background: linear-gradient(132deg, #0b2447, #163f73 55%, #3f6ea3); }
-.tier-diamond .hero { background: linear-gradient(132deg, #087a88, #0aa5b5 55%, #5fd8e4); }
-
-/* 零售层级卡 */
-.retail-card { padding: 14px 16px; margin-bottom: 16px; }
-.retail-top { display: flex; align-items: center; justify-content: space-between; }
-.retail-top span { font-size: 11px; color: var(--muted); }
-.retail-tier { font-size: 17px; color: var(--brand-dark); }
-.retail-aum { font-size: 10px; color: var(--muted); margin-top: 4px; }
-.retail-aum strong { color: #3f5678; }
-.retail-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 9px; }
-.retail-tags span { font-size: 9px; padding: 3px 8px; border-radius: 20px; background: var(--brand-light); color: var(--brand-dark); }
-.retail-medal { display: flex; align-items: center; gap: 5px; margin-top: 10px; padding-top: 9px; border-top: 1px solid var(--line); font-size: 10px; color: #c97910; }
-.retail-medal .icon { width: 14px; height: 14px; }
-.retail-medal.locked { color: var(--muted); }
 .care-actions { display: flex; align-items: center; gap: 6px; flex: none; }
 .coming-soon { display: flex; gap: 10px; padding: 14px; margin-top: 14px; background: #f0edff; }
 .coming-soon .icon { color: var(--violet); }
