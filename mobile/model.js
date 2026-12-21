@@ -130,7 +130,7 @@ const LoanModel = (() => {
 
   // 首页、计划、日历只读这份合同快照。还款后从原计划推进期次，不能以成交当天
   // 重新推算所有日期，否则跨月、月末及其他合同的还款日会被改变。
-  function summarize(c, loans, receipt = null) {
+  function summarize(c, loans, receipt = null, prepayments = []) {
     const active = loans.filter((l) => !l.done).sort((a, b) => a.next.date - b.next.date);
     const events = active.flatMap((l) => l.plan.slice(l.count)).sort((a, b) => a.date - b.date);
     const next = events[0],
@@ -152,6 +152,7 @@ const LoanModel = (() => {
       retail,
       benefit,
       receipt,
+      prepayments,
     };
   }
 
@@ -166,7 +167,7 @@ const LoanModel = (() => {
   function coverShortfall(account, row) {
     validateBill(account, row);
     if (!account.short) throw new Error('余额已充足，请核对还款金额。');
-    return summarize({ ...account.c, cash: row.amount }, account.loans);
+    return summarize({ ...account.c, cash: row.amount }, account.loans, account.receipt, account.prepayments);
   }
 
   function payToday(account, row) {
@@ -182,8 +183,126 @@ const LoanModel = (() => {
       return { ...loan, plan, next, count: row.period, done: !next, balance: row.balance };
     });
     const cash = cents(account.c.cash - row.amount);
-    const receipt = { ...row, paid: true, paidAt: new Date(), before: account.c.cash, after: cash };
-    return summarize({ ...account.c, cash }, loans, receipt);
+    const receipt = {
+      ...row,
+      paid: true,
+      paidAt: new Date(),
+      before: account.c.cash,
+      after: cash,
+      nextDate: loans.find((l) => l.id === row.id).next?.date,
+    };
+    return summarize({ ...account.c, cash }, loans, receipt, account.prepayments);
+  }
+
+  // 模拟口径：所选合同如有今日账单，先归还当期本息，再用期末余额做提前还款。
+  // 其他日期假设在下一计息周期开始前冲减本金，不另计日息、手续费或违约金。
+  // 原合同已还记录和后续各还款日保持不变。只在确认成功后替换未还部分。
+  const offers = new WeakMap();
+  function quotePrepayment(account, id, mode, amount) {
+    const loan = account.active.find((l) => l.id === id);
+    if (!loan || gap(loan.next.date) < 0 || key(today) !== key(new Date())) {
+      throw new Error('当前贷款无法提前还款，请重新核对账单。');
+    }
+    const current = gap(loan.next.date) === 0 ? loan.next : null;
+    const count = loan.count + (current ? 1 : 0);
+    const future = loan.plan.slice(count);
+    const available = current ? current.balance : loan.balance;
+    const full = mode === 'full';
+    const principal = full ? available : amount;
+    if (!future.length || !available) throw new Error('仅剩今日最后一期，请使用立即还款。');
+    if (!['shorter', 'lower', 'full'].includes(mode)) throw new Error('请选择还款方案。');
+    if (!Number.isFinite(principal) || principal <= 0 || cents(principal) !== principal) {
+      throw new RangeError('请输入大于 0 的金额，最多保留两位小数。');
+    }
+    if (!full && principal >= available)
+      throw new RangeError('部分还款须小于可还本金，全部归还请选全部提前结清。');
+    const balance = cents(available - principal);
+    // 缩期沿用这份合同的原月供，末期按余额收尾。降月供固定剩余期数。
+    const keep = mode === 'shorter' ? future[0].rawPayment : 0;
+    const rows = full ? [] : schedule(balance, loan.rate, future.length, 'fixed', keep);
+    if (rows.some((r) => r.amount === 0))
+      throw new RangeError('剩余本金过少，请调低提前还款金额或选择全部结清。');
+    const due = current?.amount ?? 0;
+    const total = cents(due + principal);
+    const quote = Object.freeze({
+      id,
+      mode,
+      principal,
+      due,
+      total,
+      balance,
+      title: loan.title,
+      end: loan.end,
+      duePeriod: current?.period,
+      dueInterest: current?.interest ?? 0,
+      periods: rows.length,
+      monthly: rows[0]?.amount ?? 0,
+      oldPeriods: future.length,
+      oldMonthly: future[0].amount,
+      nextDate: rows.length ? future[0].date : null,
+      lastDate: rows.length ? future[rows.length - 1].date : today,
+      oldLastDate: future.at(-1).date,
+      saved: Math.max(0, cents(sum(future, 'rawInterest') - sum(rows, 'rawInterest'))),
+      short: Math.max(0, cents(total - account.c.cash)),
+    });
+    // 核对页只拿展示信息，真正提交使用与该客户、该余额快照绑定的计划。
+    offers.set(quote, { account, loan, current, count, rows });
+    return quote;
+  }
+
+  function checkOffer(account, quote) {
+    const offer = offers.get(quote);
+    if (!offer || offer.account !== account || key(today) !== key(new Date())) {
+      throw new Error('账单或余额已变化，请重新核对。');
+    }
+    return offer;
+  }
+
+  function coverPrepayment(account, quote) {
+    checkOffer(account, quote);
+    if (!quote.short) throw new Error('余额已充足，无需补足。');
+    offers.delete(quote);
+    return summarize(
+      { ...account.c, cash: quote.total },
+      account.loans,
+      account.receipt,
+      account.prepayments
+    );
+  }
+
+  function payPrepayment(account, quote) {
+    const { loan, current, count, rows } = checkOffer(account, quote);
+    if (quote.short) throw new Error('还款卡余额不足，本次未扣款。');
+    offers.delete(quote);
+    const past = loan.plan.slice(0, loan.count);
+    if (current) past.push({ ...current, paid: true });
+    const plan = past.concat(
+      rows.map((row, i) => ({
+        ...loan.plan[count + i],
+        ...row,
+        period: count + i + 1,
+      }))
+    );
+    const paidAt = new Date();
+    // 结清日期独立保存，不能把此前正常归还的最后一期当成结清日。
+    const done = quote.mode === 'full';
+    const updated = {
+      ...loan,
+      count,
+      plan,
+      next: plan[count],
+      balance: quote.balance,
+      done,
+      closedAt: done ? paidAt : undefined,
+    };
+    const cash = cents(account.c.cash - quote.total);
+    const receipt = { ...quote, paidAt, before: account.c.cash, after: cash };
+    return summarize(
+      { ...account.c, cash },
+      account.loans.map((l) => (l === loan ? updated : l)),
+      account.receipt,
+      [receipt, ...account.prepayments]
+    );
   }
   return {
     today,
@@ -203,6 +322,9 @@ const LoanModel = (() => {
     sum,
     coverShortfall,
     payToday,
+    quotePrepayment,
+    coverPrepayment,
+    payPrepayment,
   };
 })();
 if (typeof module !== 'undefined') module.exports = LoanModel;

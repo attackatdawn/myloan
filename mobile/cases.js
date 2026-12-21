@@ -16,16 +16,28 @@ function chooseCustomer(id, reset = false) {
   }
   pendingBill = null;
   acc = demoAccounts.get(id) || account(customer);
-  cursor = acc.next?.date || today;
+  cursor = hasReceipts() ? today : acc.next?.date || today;
   page('home');
-  toast(reset ? '已恢复今日待还场景' : '当前演示客户 · ' + customer.name);
+  toast(reset ? '已恢复该客户的初始账单' : '当前演示客户 · ' + customer.name);
+}
+
+function customerStatus(c, snapshot) {
+  if (!snapshot) return c.status;
+  if (snapshot.settled) return '已全部结清';
+  if (snapshot.next && gap(snapshot.next.date) === 0) {
+    return snapshot.short ? '今日到期 · 余额不足' : '今日到期 · 余额充足';
+  }
+  if (snapshot.prepayments.length)
+    return snapshot.prepayments[0].mode === 'full' ? '已提前结清一笔' : '已部分提前还款';
+  if (snapshot.receipt) return '今日已还';
+  return snapshot.next && gap(snapshot.next.date) < 0 ? '已逾期' : '还款中';
 }
 
 function selectUser() {
   const choices = customers.map((c) => {
     const updated = demoAccounts.get(c.id);
     const selected = acc.c.id === c.id;
-    const status = updated?.receipt ? '今日已还' : updated ? '今日到期 · 已补足' : c.status;
+    const status = customerStatus(c, updated);
     return `<button class="choice" data-person="${c.id}" aria-pressed="${selected}">
       <span class="initial">${c.name[0]}</span>
       <span class="flex1"><b>${c.name}</b><small>${status}</small></span>
@@ -137,16 +149,39 @@ function submitBill(coverOnly) {
   showReceipt(true);
 }
 
+const hasReceipts = () => !!acc.receipt || acc.prepayments.length > 0;
+
+// 按实际提交次数汇总。合并收取的到期本息已经在提前还款总额内，不重复计入。
 function receiptRow() {
-  if (!acc.receipt) return '';
-  return `<button class="receipt-link" data-go="receipt">${ic('check', 18)}<b>今日已还 ${yen(acc.receipt.amount)}</b>
+  if (!hasReceipts()) return '';
+  const total = LoanModel.cents((acc.receipt?.amount ?? 0) + sum(acc.prepayments, 'total'));
+  return `<button class="receipt-link" data-go="receipt">${ic('check', 18)}<b>今日已还 ${yen(total)}</b>
     <span>查看回单</span>${ic('right', 15)}</button>`;
+}
+
+function receiptList(loanId) {
+  const payments = acc.prepayments.filter((r) => !loanId || r.id === loanId);
+  if (!loanId && acc.receipt) payments.push(acc.receipt);
+  payments.sort((a, b) => b.paidAt - a.paidAt);
+  const viewReceipt = (r) => (r.mode ? Prepayment.receipt(r) : showReceipt());
+  if (payments.length === 1) return viewReceipt(payments[0]);
+  show(
+    '今日还款回单',
+    payments
+      .map(
+        (r, i) => `<button class="choice" data-receipt="${i}">
+    <span class="flex1"><b>${r.title} · ${r.end}</b><small>${r.mode ? Prepayment.labels[r.mode] : '第 ' + r.period + ' 期还款'}</small></span><b>${yen(r.total ?? r.amount)}</b>${ic('right', 15)}</button>`
+      )
+      .join('')
+  );
+  dialog
+    .querySelectorAll('[data-receipt]')
+    .forEach((b) => (b.onclick = () => viewReceipt(payments[b.dataset.receipt])));
 }
 
 function showReceipt(success = false) {
   const r = acc.receipt;
   if (!r) return;
-  const loan = loanBy(r.id);
   const time = key(r.paidAt) + ' ' + pad(r.paidAt.getHours()) + ':' + pad(r.paidAt.getMinutes());
   show(
     success ? '模拟还款成功' : '模拟还款回单',
@@ -156,8 +191,8 @@ function showReceipt(success = false) {
     </div>
     ${line('还款时间', time)}${line('还款卡', '尾号 6688')}
     ${line('本金', yen(r.principal))}${line('利息', yen(r.interest))}
-    ${line('还款后卡内余额', yen(r.after))}${line('该笔贷款剩余本金', yen(loan.balance))}
-    ${loan.next ? line('下期还款日', key(loan.next.date)) : ''}
+    ${line('还款后卡内余额', yen(r.after))}${line('该笔贷款剩余本金', yen(r.balance))}
+    ${r.nextDate ? line('当时下期还款日', key(r.nextDate)) : ''}
     <p class="muted">本回单仅供演示，不产生真实扣款。刷新页面可重新体验。</p>
     ${primary('完成', 'home')}<button class="download" data-plan="${r.id}" data-period="${r.period}">查看本期还款记录</button>`
   );

@@ -1,0 +1,425 @@
+/* 提前还款单独使用底部核对栏，避免和首页导航重叠。 */
+#pay-bar,
+[data-scene='prepay'] #main-nav {
+  display: none;
+}
+[data-scene='prepay'] #pay-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 5;
+  background: #fff;
+  border-top: 1px solid var(--line);
+  padding: 10px var(--gutter) calc(10px + var(--floor));
+  box-shadow: 0 -5px 20px #16355a08;
+}
+body.desktop[data-scene='prepay'] #pay-bar {
+  position: absolute;
+}
+#pay-bar .primary {
+  width: 41%;
+  margin: 0;
+  min-height: 46px;
+}
+#pay-bar button:disabled {
+  background: #c6d1df;
+  box-shadow: none;
+}
+#pay-bar small {
+  display: block;
+  color: #566883;
+  font-size: 12px;
+}
+#pay-bar strong {
+  display: block;
+  font-size: 23px;
+  line-height: 1.3;
+}
+[data-scene='prepay'] footer {
+  display: none;
+}
+.user-tools .pre-trial {
+  color: var(--blue);
+  font-size: 14px;
+}
+.pre-loan {
+  background:
+    linear-gradient(96deg, #1349af 0%, #1150c9ef 46%, #0e47a424 100%),
+    url('river.svg') center 64% / cover;
+  padding: 12px 16px 15px;
+  border-radius: 18px;
+  color: white;
+  box-shadow: 0 5px 16px #124fb51c;
+}
+.pre-loan div,
+.pre-loan button,
+.pre-heading,
+.pre-heading button,
+.pre-entry > div,
+.pre-options b,
+.pre-note,
+.pre-outcome {
+  display: flex;
+  align-items: center;
+}
+.pre-loan div:first-child {
+  justify-content: space-between;
+  min-height: 32px;
+}
+.pre-loan b {
+  font-size: 15px;
+}
+.pre-loan button {
+  background: #124cb879;
+  border: 1px solid #ffffff54;
+  border-radius: 22px;
+  font-size: 12px;
+  gap: 5px;
+  padding: 6px 10px;
+  position: relative;
+}
+.pre-loan button::after,
+.pre-presets button::after {
+  content: '';
+  position: absolute;
+  inset: -6px 0;
+}
+.pre-loan small {
+  display: block;
+  color: #edf6ff;
+  margin-top: 7px;
+  font-size: 12px;
+  opacity: 0.94;
+}
+.pre-loan strong {
+  font-size: 29px;
+  letter-spacing: 0.35px;
+  line-height: 1.3;
+}
+.pre-loan div:last-child {
+  gap: 10px;
+  font-size: 12px;
+  margin-top: 6px;
+  text-shadow: 0 1px 5px #154590;
+}
+.pre-loan i {
+  height: 11px;
+  width: 1px;
+  background: #ffffff77;
+}
+.pre-editor {
+  margin-top: 14px;
+  padding: 15px;
+}
+.pre-editor .tabs {
+  margin-bottom: 17px;
+}
+.pre-editor .tabs button {
+  font-size: 15px;
+  min-height: 38px;
+}
+.pre-editor .tabs button:disabled {
+  color: var(--muted);
+  opacity: 0.6;
+}
+.pre-entry label {
+  font-size: 13px;
+  color: #425873;
+}
+.pre-entry label + div {
+  gap: 6px;
+  border-bottom: 1px solid #dfebfb;
+  padding: 3px 0 7px;
+  font-size: 22px;
+  font-weight: 600;
+}
+.pre-entry label + div:focus-within {
+  border-color: #1d67eb;
+}
+.pre-entry input {
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  height: 39px;
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 28px;
+  font-weight: 650;
+  letter-spacing: 0.3px;
+  caret-color: #1566f0;
+}
+.pre-entry input::placeholder {
+  font-size: 20px;
+  font-weight: 500;
+}
+.pre-presets {
+  gap: 8px;
+  margin: 12px 0 11px;
+}
+.pre-presets:empty {
+  display: none;
+}
+.pre-presets button {
+  position: relative;
+  flex: 1;
+  border-radius: 9px;
+  padding: 5px 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: #354e77;
+  background: #f1f5fb;
+  border: 1px solid transparent;
+}
+.pre-presets button[aria-pressed='true'] {
+  color: #1454c5;
+  background: #ebf3ff;
+  border-color: #94bafb;
+}
+.pre-entry p,
+.pre-note,
+.pre-close p {
+  font-size: 12px;
+  line-height: 1.65;
+  color: #5e738e;
+}
+#pre-error {
+  color: #b7440f;
+  margin-top: 4px;
+}
+.pre-heading:not([hidden]) {
+  margin: 9px 0;
+}
+.pre-heading[hidden] {
+  display: none;
+}
+.pre-heading h2 {
+  font-size: 16px;
+}
+.pre-heading button {
+  min-height: 38px;
+  margin-left: auto;
+  color: var(--blue);
+  font-size: 13px;
+  gap: 2px;
+}
+.pre-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.pre-options button {
+  padding: 12px 11px;
+  text-align: left;
+  align-self: stretch;
+  border-radius: 13px;
+  border: 1px solid #dce5f1;
+  background: #fff;
+}
+.pre-options button[aria-pressed='true'] {
+  border-color: #196bf3;
+  box-shadow: inset 0 0 0 0.5px #196bf3;
+  background: linear-gradient(150deg, #ebf4ff, #f8fbff);
+}
+.pre-options b {
+  font-size: 15px;
+  justify-content: space-between;
+}
+.pre-options b i {
+  display: grid;
+  place-items: center;
+  width: 17px;
+  height: 17px;
+  color: transparent;
+  border: 1px solid #becadd;
+  border-radius: 50%;
+}
+.pre-options [aria-pressed='true'] b {
+  color: #135adc;
+}
+.pre-options [aria-pressed='true'] i {
+  background: #1663ea;
+  color: #fff;
+  border-color: transparent;
+}
+.pre-options span {
+  display: block;
+  font-size: 13px;
+  color: #00775e;
+  font-weight: 650;
+  line-height: 1.5;
+  border-bottom: 1px solid #dce7f5;
+  padding: 4px 0 10px;
+  margin-bottom: 6px;
+}
+.pre-options small {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 2px;
+  font-size: 12px;
+  color: #556882;
+  margin-top: 5px;
+}
+.pre-options strong {
+  color: var(--ink);
+  font-size: 12px;
+}
+.pre-note {
+  padding-bottom: 16px;
+  margin: 13px 1px 8px;
+  gap: 5px;
+  align-items: flex-start;
+}
+.pre-note .ic {
+  margin-top: 2px;
+  flex-shrink: 0;
+  color: #6d84a2;
+}
+.pre-close .line {
+  border-bottom: 1px solid #edf2f9;
+  padding: 13px 0;
+}
+.pre-close p {
+  margin-top: 14px;
+}
+.pre-close .line:last-of-type b {
+  color: #00765f;
+}
+.pre-outcome {
+  background: linear-gradient(120deg, #ebfaf6, #f4fbfb);
+  border-radius: 12px;
+  gap: 12px;
+  padding: 15px;
+  color: #046f5c;
+  margin-bottom: 6px;
+}
+.pre-outcome b,
+.pre-outcome small {
+  color: #3b665e;
+  display: block;
+}
+.pre-outcome b {
+  font-size: 16px;
+}
+.pre-outcome small {
+  font-size: 12px;
+  margin-top: 2px;
+}
+.pre-lines {
+  margin: 10px 0;
+}
+.pre-lines .line {
+  padding: 8px 0;
+}
+.pre-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: right;
+  margin: 10px 0 14px;
+  font-size: 13px;
+}
+.pre-table th {
+  font-weight: 500;
+  color: #576c87;
+}
+.pre-table td,
+.pre-table th {
+  padding: 12px 0;
+  border-bottom: 1px solid #e4ebf4;
+}
+.pre-table tr > :first-child {
+  text-align: left;
+}
+.pre-table thead th:not(:first-child) {
+  color: var(--blue);
+  font-weight: 650;
+}
+.pre-table tr:last-child td {
+  color: #00775e;
+  font-weight: 600;
+}
+.pre-entry-point {
+  width: 100%;
+  margin-top: 14px;
+}
+.cal-foot .receipt-link + button {
+  margin-top: 8px;
+}
+.choice > .art {
+  width: 36px;
+  height: 36px;
+}
+@media (max-width: 365px) {
+  .pre-loan {
+    padding: 10px 12px 13px;
+  }
+  .pre-loan div:last-child {
+    gap: 6px;
+    font-size: 11px;
+  }
+  .pre-editor {
+    padding: 12px 10px;
+  }
+  .pre-options {
+    gap: 7px;
+  }
+  .pre-options button {
+    padding: 10px 7px;
+  }
+  .pre-options span,
+  .pre-options small,
+  .pre-options strong,
+  .pre-table {
+    font-size: 11px;
+  }
+  .pre-options b,
+  .pre-editor .tabs button {
+    font-size: 14px;
+  }
+  #pay-bar strong {
+    font-size: 20px;
+  }
+}
+/* 较矮屏幕将两个方案同时留在核对栏上方。 */
+@media (max-height: 735px) and (max-width: 550px) {
+  body[data-scene='prepay'] #view {
+    padding-top: 10px;
+  }
+  .pre-loan {
+    padding-block: 7px 11px;
+  }
+  .pre-loan small,
+  .pre-loan div:last-child {
+    margin-top: 2px;
+  }
+  .pre-loan strong {
+    font-size: 25px;
+  }
+  .pre-editor {
+    margin-top: 10px;
+    padding-block: 10px;
+  }
+  .pre-editor .tabs {
+    margin-bottom: 10px;
+  }
+  .pre-entry label + div {
+    padding: 0 0 3px;
+  }
+  .pre-presets {
+    margin: 9px 0;
+  }
+  .pre-heading:not([hidden]) {
+    margin: 4px 0;
+  }
+  .pre-options span {
+    padding: 3px 0 6px;
+  }
+  .pre-options small {
+    margin-top: 3px;
+  }
+}

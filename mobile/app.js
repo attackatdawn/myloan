@@ -13,7 +13,7 @@ const reminders = new Map(),
   seen = new Set();
 const money = (x) => (hidden ? '••••••' : fmt(x));
 const yen = (x) => (hidden ? '••••••' : '¥' + fmt(x));
-const reminderKey = () => acc.c.id + '-' + key(acc.next.date);
+const reminderKey = () => acc.c.id + '-' + acc.next.id + '-' + key(acc.next.date);
 const savedReminder = () => acc.next && reminders.get(reminderKey());
 const upcoming = (r) =>
   gap(r.date) < 0
@@ -73,13 +73,13 @@ function customer() {
   return `<div class="hello"><button class="persona" data-go="switch" aria-label="切换演示客户，当前${acc.c.name}">您好，${acc.c.name}${ic('down', 16)}</button>${retailBadge()}</div>`;
 }
 function loanRow(l) {
-  return `<button data-detail="${l.id}" class="loan-row"><span class="token ${l.id}">${art(l.id)}</span><span class="loan-name"><b>${l.title}</b><small>${l.done ? '已结清 · 尾号 ' + l.end : gap(l.next.date) < 0 ? '已逾期 ' + Math.abs(gap(l.next.date)) + ' 天' : '已还 ' + l.count + ' / ' + l.plan.length + ' 期'}</small></span><span class="loan-value"><b>${l.done ? '已结清' : yen(l.balance)}</b><small>${l.done ? key(l.plan.at(-1).date) : '年利率 ' + l.rate.toFixed(2) + '%'}</small></span>${ic('right', 15)}</button>`;
+  return `<button data-detail="${l.id}" class="loan-row"><span class="token ${l.id}">${art(l.id)}</span><span class="loan-name"><b>${l.title}</b><small>${l.done ? '已结清 · 尾号 ' + l.end : gap(l.next.date) < 0 ? '已逾期 ' + Math.abs(gap(l.next.date)) + ' 天' : '已还 ' + l.count + ' / ' + l.plan.length + ' 期'}</small></span><span class="loan-value"><b>${l.done ? '已结清' : yen(l.balance)}</b><small>${l.done ? key(l.closedAt ?? l.plan.at(-1).date) : '年利率 ' + l.rate.toFixed(2) + '%'}</small></span>${ic('right', 15)}</button>`;
 }
 function heroPhone() {
   const { c, next: r, short, settled } = acc;
   if (!r)
     return `<div class="sky"><div class="m-width">${customer()}<h1 class="no-dues">${settled ? '贷款已全部结清' : '先算算每月还多少'}</h1><div class="sky-sub">${settled ? '当前没有待还款项' : '选择适合自己的贷款期限'}</div></div></div>
-    <div class="box task"><button class="primary" data-go="${settled ? 'loans' : 'calc'}">${settled ? '查看历史贷款' : '试算每月还款'}${ic('arrow')}</button></div>`;
+    <div class="box task">${receiptRow()}<button class="primary" data-go="${settled ? 'loans' : 'calc'}">${settled ? '查看历史贷款' : '试算每月还款'}${ic('arrow')}</button></div>`;
   const late = gap(r.date) < 0;
   const due = dueToday();
   const amount = money(r.amount).split('.');
@@ -124,14 +124,16 @@ const helpCard = () =>
 const actionRow = (icon, title, dest, desc = '') =>
   `<button class="action-row" data-go="${dest}">${ic(icon, 21)}<b>${title}</b><small>${desc}</small>${ic('right', 16)}</button>`;
 function profile() {
-  return `<button class="persona-card box" data-go="switch">${portraits()}<span class="flex1"><b>${acc.c.name}</b><small>演示客户 · ${acc.receipt ? '今日已还' : dueToday() && !acc.short ? '今日到期 · 余额充足' : acc.c.status}</small></span>切换${ic('swap', 18)}</button>
+  return `<button class="persona-card box" data-go="switch">${portraits()}<span class="flex1"><b>${acc.c.name}</b><small>演示客户 · ${customerStatus(acc.c, acc)}</small></span>切换${ic('swap', 18)}</button>
   ${levelCards()}
-  ${demoAccounts.has(acc.c.id) ? '<div class="box details-card">' + receiptRow() + actionRow('swap', '重新体验今日还款', 'replay') + '</div>' : ''}
-  <div class="box details-card">${actionRow('bell', '消息中心', 'messages', !seen.has(acc.c.id) && acc.next ? '有新消息' : '')}${actionRow('calendar', '还款提醒', 'reminder', savedReminder() ? '已设置' : '')}${actionRow('list', '我的贷款', 'loans')}${actionRow(hidden ? 'off' : 'eye', '账户金额', 'visibility', hidden ? '已隐藏' : '显示中')}</div>${helpCard()}`;
+  ${demoAccounts.has(acc.c.id) ? '<div class="box details-card">' + receiptRow() + actionRow('swap', acc.prepayments.length || acc.c.due !== 0 ? '重置还款演示' : '重新体验今日还款', 'replay') + '</div>' : ''}
+  <div class="box details-card">${actionRow('bell', '消息中心', 'messages', !seen.has(acc.c.id) && (acc.next || hasReceipts()) ? '有新消息' : '')}${actionRow('calendar', '还款提醒', 'reminder', savedReminder() ? '已设置' : '')}${actionRow('list', '我的贷款', 'loans')}${actionRow(hidden ? 'off' : 'eye', '账户金额', 'visibility', hidden ? '已隐藏' : '显示中')}</div>${helpCard()}`;
 }
 function render() {
   document.body.dataset.scene = scene;
   document.querySelector('meta[name="theme-color"]').content = scene === 'home' ? '#144cbf' : '#ffffff';
+  if (scene === 'prepay') return Prepayment.renderPage();
+  $('#pay-bar').replaceChildren();
   $('#main-nav').innerHTML = nav
     .map(
       ([id, title, icon]) =>
@@ -140,7 +142,7 @@ function render() {
     .join('');
   const titles = { loans: '我的贷款', dates: '还款日历', toolbox: '贷款工具', mine: '我的' };
   $('#tools').innerHTML =
-    `${scene === 'home' ? '<button data-go="help" aria-label="还款帮助">' + ic('support', 22) + '</button>' : '<button class="back-home" data-go="home" aria-label="返回首页">' + ic('left', 22) + '</button><h1>' + titles[scene] + '</h1>'}<button class="bell ${acc.next && !seen.has(acc.c.id) ? 'new' : ''}" aria-label="消息中心" data-go="messages">${ic('bell', 23)}</button>`;
+    `${scene === 'home' ? '<button data-go="help" aria-label="还款帮助">' + ic('support', 22) + '</button>' : '<button class="back-home" data-go="home" aria-label="返回首页">' + ic('left', 22) + '</button><h1>' + titles[scene] + '</h1>'}<button class="bell ${(acc.next || hasReceipts()) && !seen.has(acc.c.id) ? 'new' : ''}" aria-label="消息中心" data-go="messages">${ic('bell', 23)}</button>`;
   const view = $('#view');
   switch (scene) {
     case 'home':
@@ -155,7 +157,7 @@ function render() {
       view.innerHTML = '<section id="calendar" aria-label="还款日历">' + monthPage() + '</section>';
       break;
     case 'toolbox':
-      view.innerHTML = `<button class="box trial" data-go="save"><b>提前还款怎么算？</b><small>比较缩短期限与减少月供</small><span>开始试算 ${ic('arrow', 16)}</span>${art('save')}</button><div class="box details-card"><h2>常用工具</h2>${toolsGrid()}</div><div class="box details-card">${actionRow('plan', '还款计划', 'plan')}${actionRow('chat', '还款帮助', 'help')}</div>`;
+      view.innerHTML = `<button class="box trial" data-go="trial"><b>提前还款怎么算？</b><small>比较缩短期限与减少月供</small><span>开始试算 ${ic('arrow', 16)}</span>${art('save')}</button><div class="box details-card"><h2>常用工具</h2>${toolsGrid()}</div><div class="box details-card">${actionRow('plan', '还款计划', 'plan')}${actionRow('chat', '还款帮助', 'help')}</div>`;
       break;
     case 'mine':
       view.innerHTML = profile();
@@ -177,7 +179,7 @@ function calendar() {
   const matches = acc.events.filter((r) => key(r.date) === key(cursor));
   const localEvents = acc.events.filter((r) => r.date.getFullYear() === y && r.date.getMonth() === m);
   const dates = new Set(acc.events.map((r) => key(r.date)));
-  const paidDay = acc.receipt && key(acc.receipt.date);
+  const paidDay = hasReceipts() && key(today);
   let buttons = '';
   for (let i = 0; i < size; i++) {
     const d = plus(first, i - start),
@@ -185,11 +187,11 @@ function calendar() {
       now = key(d) === key(today),
       event = dates.has(key(d)),
       paid = paidDay === key(d);
-    buttons += `<button class="day ${m === d.getMonth() ? '' : 'outside'} ${now ? 'now' : ''} ${event ? 'due' : paid ? 'cleared' : ''}" aria-label="${dateFull(d)}${event ? ' 有还款' : paid ? ' 已还款' : ''}" aria-pressed="${active}" data-day="${key(d)}"><span>${d.getDate()}</span></button>`;
+    buttons += `<button class="day ${m === d.getMonth() ? '' : 'outside'} ${now ? 'now' : ''} ${event ? 'due' : paid ? 'cleared' : ''}" aria-label="${dateFull(d)}${event ? ' 有还款' : ''}${paid ? ' 已还款' : ''}" aria-pressed="${active}" data-day="${key(d)}"><span>${d.getDate()}</span></button>`;
   }
   return `<div class="box-title"><button class="calendar-today" data-go="now">今天</button><div class="months"><button data-month="-1" aria-label="上个月">${ic('left', 16)}</button><b>${y}年${m + 1}月</b><button data-month="1" aria-label="下个月">${ic('right', 16)}</button></div></div>
     <div class="days" style="--rows:${size / 7}">${[...'一二三四五六日'].map((x) => '<span>' + x + '</span>').join('')}${buttons}</div>
-    <div class="cal-foot" aria-live="polite">${paidDay === key(cursor) ? receiptRow() : matches.length ? matches.map((r) => `<button data-plan="${r.id}" data-period="${r.period}"><i></i><b>${shortDate(cursor)}</b> ${r.title}<strong>${yen(r.amount)}</strong>${ic('right', 15)}</button>`).join('') : `<div>${cn(cursor)} 暂无还款${localEvents.length ? `<button class="link" data-day="${key(localEvents[0].date)}">本月账单 ${ic('right', 14)}</button>` : acc.next ? jump('next', '最近一笔') : ''}</div>`}</div>`;
+    <div class="cal-foot" aria-live="polite">${paidDay === key(cursor) ? receiptRow() : ''}${matches.length ? matches.map((r) => `<button data-plan="${r.id}" data-period="${r.period}"><i></i><b>${shortDate(cursor)}</b> ${r.title}<strong>${yen(r.amount)}</strong>${ic('right', 15)}</button>`).join('') : paidDay === key(cursor) ? '' : `<div>${cn(cursor)} 暂无还款${localEvents.length ? `<button class="link" data-day="${key(localEvents[0].date)}">本月账单 ${ic('right', 14)}</button>` : acc.next ? jump('next', '最近一笔') : ''}</div>`}</div>`;
 }
 
 function banner() {
@@ -222,13 +224,21 @@ function noSchedule(title) {
       primary(acc.settled ? '查看历史记录' : '试算月供', acc.settled ? 'loans' : 'calc')
   );
 }
+function prepayHistory(l) {
+  const records = acc.prepayments.filter((r) => r.id === l.id);
+  if (!records.length) return '';
+  return `<button class="receipt-link" data-history="${l.id}">${ic('check', 18)}<b>提前还款记录 · ${records.length} 笔</b><span>查看回单</span>${ic('right', 15)}</button>`;
+}
+
 function detail(l) {
   show(
     l.title,
-    `<div class="note">${l.done ? '贷款已结清' : '剩余本金（元）'}<strong>${l.done ? key(l.plan.at(-1).date) : money(l.balance)}</strong>贷款尾号 ${l.end}</div>
-    ${line('还款方式', '等额本息')}${line('执行年利率', l.rate.toFixed(2) + '%')}${line('已还期数', l.count + ' / ' + l.plan.length + ' 期')}
+    `<div class="note">${l.done ? '贷款已结清' : '剩余本金（元）'}<strong>${l.done ? key(l.closedAt ?? l.plan.at(-1).date) : money(l.balance)}</strong>贷款尾号 ${l.end}</div>
+    ${line('还款方式', '等额本息')}${line('执行年利率', l.rate.toFixed(2) + '%')}${line('已还期数', l.closedAt ? l.count + ' 期（已提前结清）' : l.count + ' / ' + l.plan.length + ' 期')}
     ${l.next ? line(gap(l.next.date) < 0 ? '逾期应还' : '下笔应还', yen(l.next.amount)) + line('约定还款日', key(l.next.date)) : ''}
+    ${prepayHistory(l)}
     ${dueToday() && l.next === acc.next ? primary('立即还款', 'pay') : ''}
+    ${Prepayment.eligible(l) ? `<button class="soft-button pre-entry-point" data-prepay="${l.id}">提前还款</button>` : ''}
     <button class="primary" data-plan="${l.id}">${l.done ? '查看历史还款' : '查看还款计划'}</button>`
   );
 }
@@ -253,7 +263,7 @@ function plan(id, period) {
     `${l.done ? '' : `<div class="tabs">${choices}</div>`}
     <div class="under"><b>${l.title} · ${l.end}</b><small>共 ${n} 期</small></div>
     ${dueToday() && l.next === acc.next && from === l.next.period ? primary('立即还款', 'pay') : ''}
-    ${list}
+    ${prepayHistory(l)}${list}
     <div class="pagination"><button data-plan="${l.id}" data-period="${Math.max(1, from - 12)}" ${from === 1 ? 'disabled' : ''}>${ic('left', 15)}前 12 期</button>
     <button data-plan="${l.id}">${l.done ? '最近一期' : '回到下笔'}</button>
     <button data-plan="${l.id}" data-period="${from + 12}" ${from + 12 > n ? 'disabled' : ''}>后 12 期${ic('right', 15)}</button></div>
@@ -325,7 +335,7 @@ function calendarFile(n) {
 function messages() {
   seen.add(acc.c.id);
   $('.bell').classList.remove('new');
-  if (!acc.next) return noSchedule('消息中心');
+  if (!acc.next) return hasReceipts() ? show('消息中心', receiptRow()) : noSchedule('消息中心');
   const r = acc.next;
   show(
     '消息中心',
@@ -415,7 +425,7 @@ function go(id) {
       submitBill(false);
       break;
     case 'receipt':
-      showReceipt();
+      receiptList();
       break;
     case 'replay':
       chooseCustomer(acc.c.id, true);
@@ -423,8 +433,13 @@ function go(id) {
     case 'tools':
       show('贷款工具与服务', toolsGrid() + primary('查看还款计划', 'plan'));
       break;
-    case 'calc':
     case 'save':
+      Prepayment.open();
+      break;
+    case 'trial':
+      calculator('save');
+      break;
+    case 'calc':
     case 'subsidy':
       calculator(id);
       break;
@@ -484,6 +499,8 @@ document.addEventListener('click', (e) => {
   }
   if (d.plan) plan(d.plan, Number(d.period));
   if (d.detail) detail(loanBy(d.detail));
+  if (d.prepay) Prepayment.open(d.prepay);
+  if (d.history) receiptList(d.history);
   if (d.filter) {
     filter = d.filter;
     render();
